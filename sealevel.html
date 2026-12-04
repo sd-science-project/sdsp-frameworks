@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imperial Beach Flood Detectives</title>
+<title>Imperial Beach Tide Lines</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a working desk. Steps along the top, evidence in the middle, the team notebook always on the right. */
+/* Layout idea: a town meeting table. The shoreline and its data on the left, the community's choices and voices on the right, a ledger of winters along the top. */
 :root{--ink:#0F2A3A;--muted:#4A5D6B;--paper:#F3F6F8;--card:#FFFFFF;--line:#D5DEE5;--sea:#17578F;--alert:#9A3B00;--tint-sea:#E6F0F8;--tint-alert:#FFF4EA;--tint-ok:#EDF4E8;--ok:#3F5B2E;
---waves:#B8500C;--bulge:#7DB9DE;--tide:#1D4E89;--base:#5B6B78;--font:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html,body{margin:0}
+--font:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
 body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.4}
 h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:18px;text-wrap:balance}h3{font-size:15px}
 button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:700}
-button.pri{background:var(--sea);border-color:var(--sea);color:#fff}button.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-button.on{background:var(--ink);border-color:var(--ink);color:#fff}button.sm{min-height:36px;padding:0 10px;font-size:13px}
-button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--sea);border-color:var(--sea);color:#fff}button.dark,button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+button.sm{min-height:36px;padding:0 10px;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid #C2540A;outline-offset:2px}
-textarea,input[type=text],select{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
-textarea{resize:vertical;min-height:60px}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}textarea{resize:vertical;min-height:52px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
 .muted{color:var(--muted);font-size:13px}.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.sw{flex:0 0 14px;width:14px;height:14px;border-radius:4px;display:inline-block}
-.box{border-radius:8px;padding:10px 12px;background:var(--paper)}
+.sw{flex:0 0 14px;width:14px;height:14px;border-radius:4px;display:inline-block}.box{border-radius:8px;padding:10px 12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,522 +33,303 @@ textarea{resize:vertical;min-height:60px}
 header.top{background:var(--ink);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 header.top .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#BFD3E0}
 header.top button{background:transparent;border:1px solid #BFD3E0;color:#fff;font-weight:400}
-#steps{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#steps button{min-height:36px;border-radius:999px;font-size:13px;border-width:1px;font-weight:400}
-#steps button.cur{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}#steps button.done{background:#E8EEF2}
+#ledger{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ledger span.t{padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+#ledger span.cur{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}#ledger span.done{background:#E8EEF2}
 .draft{background:var(--tint-alert);color:var(--alert);font-size:13px;padding:6px 20px;border-bottom:1px solid var(--line)}
 main{display:flex;flex-wrap:wrap;gap:16px;padding:16px 20px 28px;align-items:flex-start}
-.work{flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:16px}
-aside.side{flex:1 1 280px;max-width:340px;display:flex;flex-direction:column;gap:16px}
-@media (max-width:760px){aside.side{max-width:none}}
-</style>
-<header class="top">
-<div><div class="eyebrow">Imperial Beach Flood Detectives</div><h1>Why did the ocean come over the wall on some days and not others?</h1></div>
-<div class="row">
-<button id="btnAssume" type="button">What this game assumes</button>
-<button id="btnData" type="button">Where the data comes from</button>
-<button type="button" disabled title="Spanish text is planned for a later version">Español (coming)</button>
-</div>
-</header>
-<nav id="steps" aria-label="Steps"></nav>
-<div class="draft"><strong>Draft with sample data.</strong> Dates, heights, sea level steps and resident observations are placeholders until real Imperial Beach records are added.</div>
-
-<style>
-.scene{position:relative;height:350px;border-radius:10px;overflow:hidden;background:#EAF3F8}
+.work{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:16px}
+aside.side{flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:820px){aside.side{max-width:none}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.two{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-radius:8px;padding:10px;background:var(--paper);text-align:center}.stat b{display:block;font-size:22px}
+.scene{position:relative;height:360px;border-radius:10px;overflow:hidden;background:#EAF3F8}
 .scene .water{position:absolute;left:0;bottom:0;width:65%;display:flex;flex-direction:column}
-.scene .band{display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:700;color:#fff}
-.scene .band.hl{outline:3px solid #fff;outline-offset:-4px}
+.scene .band{display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
 .scene .tag{position:absolute;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
-.hours{position:relative;height:150px;border-bottom:2px solid var(--ink)}
-.hours .bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end}
-.hours .bars>div{display:flex;flex-direction:column}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:900px){.two{grid-template-columns:1fr}}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-@media (max-width:900px){.three{grid-template-columns:1fr}.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.roles button{min-height:52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;font-size:13px;gap:2px}
-.roles button span{font-weight:400;font-size:12px}
-.pin{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;font-size:13px}
-.kt{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:8px;align-items:start}
-.kt .hd{font-weight:700;font-size:13px}
-@media (max-width:760px){.kt{grid-template-columns:1fr}}
-.treewrap{overflow-x:auto;padding-bottom:8px}
-.tree,.tree ul{display:flex;gap:10px;margin:0;padding:0;justify-content:center}
-.tree ul{padding-top:14px;position:relative}
-.tree ul::before{content:'';position:absolute;top:0;left:50%;height:14px;border-left:2px solid var(--ink)}
-.tree li{list-style:none;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:14px;flex:1 0 190px}
-.tree li::before,.tree li::after{content:'';position:absolute;top:0;width:50%;height:14px;border-top:2px solid var(--ink)}
-.tree li::before{right:50%}.tree li::after{left:50%;border-left:2px solid var(--ink)}
-.tree li:first-child::before,.tree li:last-child::after{border-top:0}
-.tree>li{padding-top:0}.tree>li::before,.tree>li::after{display:none}
-.node{width:190px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.node.q{border:2px dashed var(--alert)}.node.root{width:min(520px,100%);background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:12px}
-.node textarea{min-height:54px;font-size:13px;padding:6px 8px}
-.node select{font-size:12px;padding:4px 6px}
-.edge{font-size:12px;font-weight:700;color:#fff;padding:2px 10px;border-radius:999px;margin-bottom:4px}
-.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:11px;background:var(--paper);border-radius:999px;padding:2px 8px;display:inline-flex;gap:4px;align-items:center}
-.chip button{min-height:20px;padding:0 4px;border:0;background:transparent;font-size:12px}
-.trig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:900px){.trig{grid-template-columns:1fr}}
-.trig>div{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
-.daystrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.daystrip div{border-radius:6px;padding:6px 2px;text-align:center;font-size:12px;font-weight:700}
-dialog{border:0;border-radius:12px;padding:20px;max-width:min(680px,92vw);color:var(--ink)}
-dialog::backdrop{background:rgba(15,42,58,.5)}
+.act{border:2px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:#fff;text-align:left;min-height:0;font-weight:400}
+.act.sel{border-color:var(--sea);background:var(--tint-sea)}.act strong{font-size:14px}
+.cost{font-weight:700;letter-spacing:1px;color:var(--ok)}
+.voice{border-left:4px solid var(--line);padding:4px 10px;font-size:13px}
+.badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;vertical-align:middle}
+.real{background:var(--tint-ok);color:var(--ok)}.est{background:var(--tint-alert);color:var(--alert)}
+dialog{border:0;border-radius:12px;padding:20px;max-width:min(700px,92vw);color:var(--ink)}dialog::backdrop{background:rgba(15,42,58,.5)}
 dialog ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;max-width:90vw}
 </style>
+<header class="top">
+<div><div class="eyebrow">Imperial Beach Tide Lines</div><h1>Eight winters. One shoreline. What does the community do?</h1></div>
+<div class="row"><button id="btnAssume" type="button">What this game assumes</button><button id="btnData" type="button">Where the data comes from</button></div>
+</header>
+<nav id="ledger" aria-label="Winters"></nav>
+<div class="draft"><strong>Draft for review.</strong> Tides and sea level are real measurements. Wave run-up, costs and what each action does are estimates, marked on screen, until Scripps researchers and a coastal planner review them.</div>
 <main id="app"></main>
 <dialog id="dlg"><div id="dlgBody" style="display:flex;flex-direction:column;gap:12px"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="dlgClose" class="dark">Close</button></div></dialog>
 <div id="toast" role="status"></div>
 
 <script>
 /* ============================================================
-   DATA. Everything a scientist or teacher would swap lives here.
-   All values below are SAMPLES written for layout and testing.
+   DATA. Swap values here.
+   REAL = measured or published. EST = placeholder estimate.
+   Heights are meters above mean sea level (MSL) at the La Jolla
+   tide gauge (NOAA 9410230), which Scripps researchers use for
+   Imperial Beach. Shown to students in feet.
    ============================================================ */
 const DATA = {
-  sample: true,
   problem: 'Dangerous flooding in Imperial Beach is happening more frequently.',
-  wallFt: 6.0,            // height the water must cross, feet above the reference level
-  streetFt: 5.0,
-  baselineNowFt: 0.3,     // sea level today above the reference level
-  reference: 'average sea level when the wall was built',
-  scenarios: [
-    { id: 'now', label: 'Today', add: 0 },
-    { id: 'y2050', label: '2050', add: 0.8 },
-    { id: 'y2100', label: '2100', add: 3.1 }
+  floodLineM: 1.9,   // REAL: minor flooding begins near 1.9 m total water level at Cortez Ave (Merrifield and others, 2021)
+  startFunds: 8, income: 3, blocks: 4,
+  // Each event: pred = predicted high tide (REAL, NOAA), obs = observed high water (REAL, NOAA), runup = wave run-up.
+  // runupReal true only where published. Other run-up values are EST: flooding was reported, so run-up was at least (flood line - obs).
+  winters: [
+    { id: 'w2010', label: 'Winter 2009-10', note: 'An El Niño winter.', slrM: 0, events: [
+      { date: 'Jan 20, 2010', pred: 0.342, obs: 0.407, runup: 1.9, where: 'Palm Avenue, the pier, Seacoast Drive' },
+      { date: 'Feb 28, 2010', pred: 1.025, obs: 1.133, runup: 1.1, where: 'Palm Avenue, water flowing between houses to Seacoast Drive' } ] },
+    { id: 'w2014', label: 'Winter 2013-14', note: '', slrM: 0, events: [
+      { date: 'Jan 30, 2014', pred: 1.201, obs: 1.343, runup: 0.9, where: 'Seacoast Drive' },
+      { date: 'Mar 2, 2014', pred: 0.843, obs: 0.890, runup: 1.4, where: 'Palm Avenue, Descanso Avenue, Seacoast Drive, Encanto Avenue' } ] },
+    { id: 'w2016', label: 'Winter 2015-16', note: 'A strong El Niño winter.', slrM: 0, events: [
+      { date: 'Nov 25, 2015', pred: 1.226, obs: 1.549, runup: 0.6, where: 'Bay side of town, along the Bayshore Bikeway' },
+      { date: 'Jan 12, 2016', pred: 0.952, obs: 0.991, runup: 1.3, where: 'Encanto Avenue and Seacoast Drive' },
+      { date: 'Mar 8, 2016', pred: 0.955, obs: 1.112, runup: 1.6, where: 'Palm Avenue, Cortez Avenue, Descanso Avenue, Seacoast Drive, into backyards', quote: 'The mayor at the time called it the worst coastal flooding in decades.' } ] },
+    { id: 'w2019', label: 'Winter 2018-19', note: '', slrM: 0, events: [
+      { date: 'Dec 21, 2018', pred: 1.129, obs: 1.240, runup: 1.2, where: 'Cortez Avenue, Palm Avenue, Descanso Avenue, a flooded parking garage' },
+      { date: 'Jan 18, 2019', pred: 0.998, obs: 0.989, runup: 2.6, runupReal: true, where: 'Cortez Avenue and Seacoast Drive', quote: 'Scripps researchers measured this as the biggest event of two winters.' },
+      { date: 'Jan 21, 2019', pred: 1.260, obs: 1.305, runup: 0.9, where: 'Cortez Avenue, Descanso Avenue, Seacoast Drive, Palm Avenue' } ] },
+    // Future winters replay a real winter with sea level added (REAL scenario values: California 2024 guidance, San Diego Bay, Intermediate scenario; read from a secondary source).
+    { id: 'f2030', label: 'A winter in the 2030s', replay: 'w2014', slrM: 0.12, slrFt: 0.4 },
+    { id: 'f2050', label: 'A winter around 2050', replay: 'w2019', slrM: 0.24, slrFt: 0.8 },
+    { id: 'f2070', label: 'A winter around 2070', replay: 'w2010', slrM: 0.43, slrFt: 1.4 },
+    { id: 'f2100', label: 'A winter around 2100', replay: 'w2016', slrM: 0.98, slrFt: 3.2 }
   ],
-  // tide = height of the day's highest predicted tide; bulge = ocean sitting above normal; waves = run-up above still water; hi = hour of high tide
-  days: [
-    { id: 'd1', name: 'Day 1', when: 'early December', winter: 'El Niño winter', tide: 2.9, bulge: 0.4, waves: 1.2, hi: 9 },
-    { id: 'd2', name: 'Day 2', when: 'late December', winter: 'El Niño winter', tide: 3.2, bulge: 0.6, waves: 2.6, hi: 7 },
-    { id: 'd3', name: 'Day 3', when: 'mid January', winter: 'El Niño winter', tide: 3.6, bulge: 0.5, waves: 2.4, hi: 8 },
-    { id: 'd4', name: 'Day 4', when: 'February', winter: 'El Niño winter', tide: 3.4, bulge: 0.5, waves: 1.5, hi: 8 },
-    { id: 'd5', name: 'Day 5', when: 'December', winter: 'Ordinary winter', tide: 2.4, bulge: 0.0, waves: 2.9, hi: 10 },
-    { id: 'd6', name: 'Day 6', when: 'early January', winter: 'Ordinary winter', tide: 3.7, bulge: 0.1, waves: 0.8, hi: 9 },
-    { id: 'd7', name: 'Day 7', when: 'late January', winter: 'Ordinary winter', tide: 3.5, bulge: 0.1, waves: 2.3, hi: 8 },
-    { id: 'd8', name: 'Day 8', when: 'February', winter: 'Ordinary winter', tide: 2.2, bulge: 0.0, waves: 1.0, hi: 7 }
+  // Actions. Costs and effects are EST placeholders.
+  actions: [
+    { id: 'berm', name: 'Push up a winter sand berm', cost: 1, blurb: 'Bulldozers pile beach sand into a berm before the big tides. It lasts one winter.', effect: 'Raises the flood line about 1.3 ft this winter only.' },
+    { id: 'sand', name: 'Add sand to widen the beach', cost: 5, blurb: 'Truck or pump in sand. A wider, higher beach takes the energy out of waves.', effect: 'Raises the flood line about 1.6 ft and widens the beach. Winter waves carry it away over a few years.' },
+    { id: 'rock', name: 'Build up the rock wall', cost: 4, blurb: 'Add rock to the wall that protects Seacoast Drive.', effect: 'Raises the flood line about 2 ft for good. The beach in front of it narrows every year. Can be done twice.' },
+    { id: 'dune', name: 'Grow a dune and cobble shoreline', cost: 3, blurb: 'Build a living shoreline of cobble, sand and native plants.', effect: 'Raises the flood line a little more each year, up to about 1.6 ft, and keeps the beach. Needs some beach to start.' },
+    { id: 'warn', name: 'Fund the flood warning system', cost: 1, blurb: 'Scripps forecasts flood days several days ahead. The city sandbags, moves cars and warns residents.', effect: 'Does not stop the water. Cuts cleanup cost in half from now on.' },
+    { id: 'home', name: 'Floodproof homes on one block', cost: 2, blurb: 'Raise utilities, add flood vents and barriers, one block at a time.', effect: 'That block stays dry inside unless water is more than 2.5 ft over the line.' },
+    { id: 'move', name: 'Offer to buy out one block', cost: 4, blurb: 'Offer residents of the most exposed block a fair price to move. They decide.', effect: 'Residents say yes only after their block has flooded in three winters. The land becomes dune.' }
   ],
-  layers: {
-    waves: { name: 'Waves', color: '#B8500C', scale: 'changes in hours', cause: 'Waves ran high up the beach' },
-    bulge: { name: 'Ocean bulge', color: '#7DB9DE', scale: 'changes over weeks to months', cause: 'The whole ocean sat higher that winter' },
-    tide: { name: 'Tide', color: '#1D4E89', scale: 'repeats daily and monthly', cause: 'The tide was at its highest' },
-    base: { name: 'Baseline', color: '#5B6B78', scale: 'rises over decades', cause: 'The baseline sea level keeps rising' }
-  },
-  // Role characters and observations are placeholders, to be rewritten with Imperial Beach residents.
+  // Placeholder voices, to be rewritten with Imperial Beach residents.
   roles: [
-    { id: 'tide', name: 'Tide Keeper', who: 'A lifeguard who plans each day around the tide chart', layer: 'tide', seen: 'The highest tides of the year come on winter mornings.' },
-    { id: 'swell', name: 'Swell Watcher', who: 'Someone who works on the pier and watches the surf', layer: 'waves', seen: 'On big swell days the spray comes over the rocks at the end of the street.' },
-    { id: 'ocean', name: 'Ocean Tracker', who: 'A high school intern working with Scripps data', layer: 'bulge', seen: 'The water felt warmer than usual that winter.' },
-    { id: 'long', name: 'Long View Keeper', who: 'A longtime resident who remembers earlier floods', layer: 'base', seen: 'Floods like this used to be rare. Now we plan for them.' }
+    { id: 'res', name: 'Resident', who: 'Lives on Seacoast Drive', lens: 'Homes and streets', color: '#B5573A' },
+    { id: 'biz', name: 'Business owner', who: 'Runs a cafe near the pier', lens: 'The beach and visitors', color: '#B8860B' },
+    { id: 'city', name: 'City staff', who: 'Works in public works', lens: 'The city budget', color: '#3F5B2E' },
+    { id: 'sci', name: 'Ocean scientist', who: 'Studies waves and water level', lens: 'Tide, sea level and waves', color: '#17578F' }
   ],
-  science: [
-    { id: 's2', label: 'Lesson 2: greenhouse gasses and CO2' },
-    { id: 's3', label: 'Lesson 3: the warming ocean' },
-    { id: 's4', label: 'Lesson 4: thermal expansion' },
-    { id: 's5', label: 'Lesson 5: land ice melt' },
-    { id: 's6', label: 'Lesson 6: albedo and feedbacks' },
-    { id: 'kw', label: 'Kelvin Wave Explorer run' },
-    { id: 'own', label: 'Our own research (say where)' }
-  ]
+  voices: {
+    berm: { res: 'It helped last time. Until the big swell.', city: 'Cheap, and we have the equipment.' },
+    sand: { biz: 'A wide beach brings visitors back.', city: 'It is most of our budget, and the ocean takes it back.' },
+    rock: { res: 'I would sleep better behind more rock.', biz: 'People come for the beach, and rock eats the beach.' },
+    dune: { sci: 'It grows with the beach. It also takes time we may not have.', res: 'Will it hold in a big winter?' },
+    warn: { sci: 'Tides are predictable. Waves give us a few days of notice.', res: 'A warning lets me move my car and my things.' },
+    home: { res: 'I can stay in my home. My street still floods.', city: 'It helps one block at a time.' },
+    move: { res: 'This is our home. Ask us, do not tell us.', city: 'It costs a lot now and nothing later.' }
+  }
 };
 
-/* ---------- small helpers ---------- */
+/* ---------- helpers ---------- */
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const f1 = (n) => n.toFixed(1);
-const dayById = (id) => DATA.days.find((d) => d.id === id);
-const scen = (id) => DATA.scenarios.find((s) => s.id === id);
-const baseFt = (add) => DATA.baselineNowFt + add;
-const totalFt = (d, add) => baseFt(add) + d.tide + d.bulge + d.waves;
-const floods = (d, add) => totalFt(d, add) > DATA.wallFt;
-const uid = () => 'n' + Math.random().toString(36).slice(2, 8);
+const FT = 3.281, ft = (m) => (m * FT).toFixed(1);
+const winter = (i) => { const w = DATA.winters[i]; return w.replay ? Object.assign({}, DATA.winters.find((x) => x.id === w.replay), { id: w.id, label: w.label, slrM: w.slrM, slrFt: w.slrFt, replayOf: DATA.winters.find((x) => x.id === w.replay).label, note: '' }) : w; };
+const twl = (e, slr) => e.obs + e.runup + slr;
+const costStr = (n) => '$'.repeat(n);
+const N = DATA.winters.length;
 
 /* ---------- state ---------- */
-const KEY = 'ibfd-draft-v1';
-const fresh = () => ({
-  step: 0, mode: 'group', role: 'swell', wet: 'd3', dry: 'd6', opened: { d3: true, d6: true },
-  q: { who: '', what: '', when: '', where: '', why: '', how: '' },
-  pins: [], kt: {}, named: {},
-  map: [{ id: 'root', parent: null, text: DATA.problem, ev: [] }],
-  ahead: { day: 'd6', scen: 'now' },
-  pivot: { node: '', re: { issue: '', persist: '', okay: '' }, chosen: '', why: '', helps: false, year: false, afford: false, cost: '', burden: '', unsolved: '' },
-  frame: { obj: '', crit: '', cons: '', plain: '' }
-});
+const KEY = 'ibtl-draft-v1';
+const fresh = () => ({ phase: 'start', turn: 0, role: 'res', funds: DATA.startFunds, lineAdd: 0, sandAdd: 0, duneAge: 0, hasDune: false, beach: 60, warn: false, proofed: 0, moved: 0, floodYears: 0, picks: [], history: [], notes: {}, reflect: {} });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) { /* storage may be unavailable */ }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* keep playing without saving */ } };
-const getPath = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), S);
-const setPath = (p, v) => { const ks = p.split('.'); let o = S; ks.slice(0, -1).forEach((k) => { if (o[k] == null) o[k] = {}; o = o[k]; }); o[ks[ks.length - 1]] = v; };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* play on without saving */ } };
 
-const STEPS = ['Meet the problem', 'Investigate the days', 'Compare Is and Is Not', 'Map the problem', 'Pivot and state the problem', 'Share'];
-const role = () => DATA.roles.find((r) => r.id === S.role);
-const visibleLayers = () => (S.mode === 'solo' ? ['waves', 'bulge', 'tide', 'base'] : [role().layer]);
-
-/* ---------- facts each layer shows for a day ---------- */
-function fact(key, d, add) {
-  if (key === 'tide') return 'High tide of ' + f1(d.tide) + ' ft at ' + d.hi + ' in the morning.' + (d.tide >= 3.4 ? ' A king tide.' : ' An ordinary high tide.');
-  if (key === 'waves') return 'Waves ran about ' + f1(d.waves) + ' ft up the beach above the still water.' + (d.waves >= 2 ? ' A big swell day.' : ' A calmer day.');
-  if (key === 'bulge') return 'The ocean sat ' + f1(d.bulge) + ' ft above normal that month.' + (d.bulge >= 0.4 ? ' An El Niño winter.' : '');
-  return 'Sea level is ' + f1(baseFt(add || 0)) + ' ft above the ' + DATA.reference + '. The same on every day this year.';
+/* ---------- the model (rules are EST placeholders) ---------- */
+const duneAdd = (st) => (st.hasDune ? Math.min(0.5, 0.1 + 0.1 * st.duneAge) : 0);
+const lineNow = (st, berm) => DATA.floodLineM + st.lineAdd + st.sandAdd + duneAdd(st) + (berm ? 0.4 : 0);
+const exposed = (st) => DATA.blocks - st.moved;
+function canPick(a, st, picks) {
+  const spent = picks.reduce((n, id) => n + DATA.actions.find((x) => x.id === id).cost, 0);
+  if (picks.indexOf(a.id) >= 0) return { ok: true };
+  if (spent + a.cost > st.funds) return { ok: false, why: 'Not enough funds this year.' };
+  if (a.id === 'warn' && st.warn) return { ok: false, why: 'Already funded.' };
+  if (a.id === 'rock' && (st.rockCount || 0) >= 2) return { ok: false, why: 'The wall is as high as it can be built.' };
+  if (a.id === 'dune' && st.hasDune) return { ok: false, why: 'Already growing.' };
+  if (a.id === 'dune' && st.beach < 25) return { ok: false, why: 'Needs more beach to start.' };
+  if (a.id === 'home' && st.proofed >= exposed(st)) return { ok: false, why: 'Every remaining block is floodproofed.' };
+  if (a.id === 'move' && exposed(st) <= 1) return { ok: false, why: 'Only one block remains.' };
+  if (a.id === 'move' && st.floodYears < 3) return { ok: false, why: 'Residents are not ready to consider it. Their block has flooded in ' + st.floodYears + ' of your winters.' };
+  return { ok: true };
+}
+function playWinter() {
+  const w = winter(S.turn), picks = S.picks.slice(), before = { funds: S.funds, beach: S.beach };
+  picks.forEach((id) => { S.funds -= DATA.actions.find((x) => x.id === id).cost; });
+  if (picks.indexOf('sand') >= 0) { S.sandAdd += 0.5; S.beach = Math.min(100, S.beach + 30); }
+  if (picks.indexOf('rock') >= 0) { S.lineAdd += 0.6; S.beach = Math.max(0, S.beach - 15); S.hasRock = true; S.rockCount = (S.rockCount || 0) + 1; }
+  if (picks.indexOf('dune') >= 0) { S.hasDune = true; S.duneAge = 0; S.beach = Math.min(100, S.beach + 5); }
+  if (picks.indexOf('warn') >= 0) S.warn = true;
+  if (picks.indexOf('home') >= 0) S.proofed = Math.min(exposed(S), S.proofed + 1);
+  if (picks.indexOf('move') >= 0) { S.moved += 1; S.proofed = Math.min(S.proofed, exposed(S)); S.beach = Math.min(100, S.beach + 10); }
+  const berm = picks.indexOf('berm') >= 0, line = lineNow(S, berm);
+  const noBeach = before.beach < 20 ? 0.3 : 0; // EST: with no beach to break them, waves run higher
+  const events = w.events.map((e) => { const t = twl(e, w.slrM) + noBeach, over = t - line; const wetBlocks = over <= 0 ? 0 : (over > 0.75 ? exposed(S) : Math.max(0, exposed(S) - S.proofed)); return { date: e.date, twl: t, over: over, flooded: over > 0, wetBlocks: wetBlocks, e: e }; });
+  const floodDays = events.filter((x) => x.flooded).length, homeDays = events.filter((x) => x.wetBlocks > 0).length;
+  const cleanup = Math.ceil(events.reduce((n, x) => n + x.wetBlocks, 0) / 2 * (S.warn ? 0.5 : 1));
+  let deferred = 0; S.funds -= cleanup; if (S.funds < 0) { deferred = -S.funds; S.funds = 0; }
+  if (floodDays > 0) S.floodYears += 1;
+  // the winter wears things down
+  const strong = /strong/.test(w.note || '') || w.id === 'f2100';
+  if (S.sandAdd > 0) S.sandAdd = Math.max(0, +(S.sandAdd - (strong ? 0.3 : 0.2)).toFixed(2));
+  S.beach = Math.max(0, S.beach - (strong ? 14 : 8) - (S.hasRock ? 5 : 0) - Math.round(w.slrM * 12));
+  if (S.hasDune) S.duneAge += 1;
+  const income = DATA.income - (S.beach < 20 ? 1 : 0); S.funds += income;
+  S.history.push({ noBeach: noBeach, turn: S.turn, label: w.label, picks: picks, line: line, berm: berm, events: events.map((x) => ({ date: x.date, twl: x.twl, over: x.over, flooded: x.flooded, wetBlocks: x.wetBlocks })), floodDays: floodDays, homeDays: homeDays, cleanup: cleanup, deferred: deferred, income: income, fundsAfter: S.funds, beachAfter: S.beach, exposed: exposed(S), proofed: S.proofed, moved: S.moved });
+  S.picks = []; S.phase = 'result';
 }
 
-/* ---------- the shoreline scene ---------- */
-function sceneHTML(d, add, hl) {
-  const P = 28, Z = 50, L = DATA.layers;
-  const total = totalFt(d, add), wet = total > DATA.wallFt;
-  const wallPx = Z + DATA.wallFt * P, landPx = Z + DATA.streetFt * P, beachPx = Z + 4.2 * P;
-  const band = (key, ft) => '<div class="band' + (hl.indexOf(key) >= 0 ? ' hl' : '') + '" style="height:' + Math.round(ft * P) + 'px;background:' + L[key].color + (key === 'bulge' ? ';color:#0F2A3A' : '') + '">' + (ft * P >= 16 ? esc(L[key].name) + ' ' + f1(ft) : '') + '</div>';
-  return '<div class="scene" role="img" aria-label="Side view of the shoreline on ' + esc(d.name) + '. The water reaches ' + f1(total) + ' feet. The top of the wall is ' + f1(DATA.wallFt) + ' feet.">'
-    + '<div class="water">' + band('waves', d.waves) + band('bulge', d.bulge) + band('tide', d.tide) + band('base', baseFt(add)) + '<div style="height:' + Z + 'px;background:#0F2A3A"></div></div>'
-    + '<div style="position:absolute;left:50%;bottom:0;width:14%;height:' + beachPx + 'px;background:#E9D9A6;clip-path:polygon(0 100%,100% 0,100% 100%)"></div>'
-    + '<div style="position:absolute;left:64%;bottom:0;width:14px;height:' + wallPx + 'px;background:#5B6470;border-radius:6px 6px 0 0"></div>'
+/* ---------- scene ---------- */
+function sceneHTML(e, slr, line, st) {
+  const P = 62, Z = 40, still = e.obs, anom = Math.max(0, e.obs - e.pred), tide = e.obs - anom, total = twl(e, slr), wet = total > line;
+  const wallPx = Z + line * P, landPx = Z + 1.5 * P, beachPx = Z + (0.6 + st.beach / 100 * 0.9) * P;
+  const band = (label, m, color, dark) => '<div class="band" style="height:' + Math.round(m * P) + 'px;background:' + color + (dark ? ';color:#0F2A3A' : '') + '">' + (m * P >= 16 ? esc(label) + ' ' + ft(m) + ' ft' : '') + '</div>';
+  return '<div class="scene" role="img" aria-label="Side view of the shoreline on ' + esc(e.date) + '. Water reached ' + ft(total) + ' feet above average sea level. The flood line is ' + ft(line) + ' feet.">'
+    + '<div class="water">' + band('Waves', e.runup, '#B8500C') + (slr ? band('Added sea level', slr, '#5B6B78') : '') + band('Ocean bulge', anom, '#7DB9DE', true) + band('Tide', tide, '#1D4E89') + '<div style="height:' + Z + 'px;background:#0F2A3A"></div></div>'
+    + '<div style="position:absolute;left:' + (56 - st.beach / 100 * 14) + '%;bottom:0;width:' + (8 + st.beach / 100 * 14) + '%;height:' + beachPx + 'px;background:#E9D9A6;clip-path:polygon(0 100%,100% 0,100% 100%)"></div>'
+    + '<div style="position:absolute;left:64%;bottom:0;width:14px;height:' + wallPx + 'px;background:' + (st.hasDune ? '#8A9A5B' : '#5B6470') + ';border-radius:6px 6px 0 0"></div>'
     + '<div style="position:absolute;left:calc(64% + 14px);right:0;bottom:0;height:' + landPx + 'px;background:#D9C9A0;border-top:7px solid #7E8791"></div>'
-    + '<div style="position:absolute;left:74%;bottom:' + landPx + 'px;width:14%;height:44px;background:#B5573A"></div>'
-    + '<div style="position:absolute;left:72%;bottom:' + (landPx + 44) + 'px;width:18%;height:20px;background:#7A3320;clip-path:polygon(0 100%,50% 0,100% 100%)"></div>'
-    + (wet ? '<div style="position:absolute;left:calc(64% + 14px);right:0;bottom:' + landPx + 'px;height:' + Math.max(8, Math.round((total - DATA.wallFt) * P)) + 'px;background:rgba(29,78,137,.6)"></div><span class="tag" style="right:8px;bottom:' + (landPx - 26) + 'px;background:#17578F;color:#fff">Water in the street</span>' : '')
+    + [0, 1, 2, 3].map((i) => (i < st.moved ? '<div style="position:absolute;left:' + (68 + i * 8) + '%;bottom:' + landPx + 'px;width:6%;height:10px;background:#8A9A5B;border-radius:6px 6px 0 0"></div>' : '<div style="position:absolute;left:' + (68 + i * 8) + '%;bottom:' + landPx + 'px;width:6%;height:' + (i - st.moved < st.proofed ? 46 : 36) + 'px;background:' + (i - st.moved < st.proofed ? '#5F7F99' : '#B5573A') + ';border-top:6px solid #7A3320"></div>')).join('')
+    + (wet ? '<div style="position:absolute;left:calc(64% + 14px);right:0;bottom:' + landPx + 'px;height:' + Math.max(8, Math.round((total - line) * P)) + 'px;background:rgba(29,78,137,.6)"></div><span class="tag" style="right:8px;bottom:' + (landPx - 26) + 'px;background:#17578F;color:#fff">Water in the street</span>' : '')
     + '<div style="position:absolute;left:0;right:0;bottom:' + wallPx + 'px;border-top:3px dashed #0F2A3A"></div>'
-    + '<span class="tag" style="right:8px;bottom:' + (wallPx + 6) + 'px;background:#fff;border-radius:4px">Top of the wall, ' + f1(DATA.wallFt) + ' ft</span>'
-    + '<span style="position:absolute;left:10px;bottom:' + (Z - 20) + 'px;font-size:11px;color:#fff">0 ft</span>'
-    + '<span class="tag" style="left:10px;bottom:' + Math.min(322, Z + Math.round(total * P) + 6) + 'px;background:#0F2A3A;color:#fff;font-size:12px">Reached ' + f1(total) + ' ft</span>'
-    + '</div>';
-}
-function tideAt(d, h) { return d.tide - 4.2 * (1 - Math.cos(2 * Math.PI * (h - d.hi) / 12.42)) / 2 - 1.4 * (1 - Math.cos(2 * Math.PI * (h - d.hi) / 24.84)) / 2; }
-function hoursOver(d, add) { let n = 0; for (let h = 0; h < 24; h++) if (baseFt(add) + d.bulge + tideAt(d, h) + d.waves > DATA.wallFt) n++; return n; }
-function hoursHTML(d, add) {
-  const s = 11; let bars = '';
-  for (let h = 0; h < 24; h++) {
-    const still = baseFt(add) + d.bulge + tideAt(d, h), over = still + d.waves > DATA.wallFt;
-    bars += '<div><div style="height:' + Math.round(d.waves * s) + 'px;background:' + (over ? '#B8500C' : '#E6B48F') + '"></div><div style="height:' + Math.max(2, Math.round((still + 2) * s)) + 'px;background:' + (over ? '#1D4E89' : '#8FB3D1') + '"></div></div>';
-  }
-  const n = hoursOver(d, add);
-  return '<div><div class="muted" style="font-weight:700">Hour by hour. Blue is still water, orange is wave run-up.</div>'
-    + '<div class="hours"><div style="position:absolute;left:0;right:0;bottom:' + Math.round((DATA.wallFt + 2) * s) + 'px;border-top:2px dashed #0F2A3A"></div><div class="bars">' + bars + '</div></div>'
-    + '<div class="row between muted" style="font-size:11px"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span></div>'
-    + '<p style="font-size:13px;margin-top:4px">' + (n === 0 ? 'Below the top of the wall all day.' : 'Above the top of the wall for about ' + n + (n === 1 ? ' hour.' : ' hours.')) + '</p></div>';
-}
-function verdictHTML(d, add) {
-  const t = totalFt(d, add), diff = f1(Math.abs(t - DATA.wallFt));
-  return t > DATA.wallFt ? '<span class="pill" style="background:var(--alert);color:#fff">Over the wall by ' + diff + ' ft</span>' : '<span class="pill" style="background:var(--tint-sea);color:var(--sea)">' + diff + ' ft below the top</span>';
+    + '<span class="tag" style="right:8px;bottom:' + (wallPx + 6) + 'px;background:#fff;border-radius:4px">Flood line, ' + ft(line) + ' ft</span>'
+    + '<span style="position:absolute;left:10px;bottom:' + (Z - 20) + 'px;font-size:11px;color:#fff">Average sea level, 0 ft</span>'
+    + '<span class="tag" style="left:10px;bottom:' + Math.min(332, Z + Math.round(total * P) + 6) + 'px;background:#0F2A3A;color:#fff;font-size:12px">Reached ' + ft(total) + ' ft</span></div>';
 }
 
-/* ---------- shared pieces ---------- */
-function strategyTag(name, note) { return '<span class="pill" style="background:var(--tint-ok);color:var(--ok)">Strategy: ' + esc(name) + '</span>' + (note ? ' <span class="muted">' + esc(note) + '</span>' : ''); }
-function nextRow(label) {
-  return '<div class="row between">' + (S.step > 0 ? '<button type="button" data-act="go" data-v="' + (S.step - 1) + '">Back</button>' : '<span></span>')
-    + (S.step < STEPS.length - 1 ? '<button type="button" class="dark" data-act="go" data-v="' + (S.step + 1) + '">Next: ' + esc(label || STEPS[S.step + 1]) + '</button>' : '') + '</div>';
-}
-function pinsHTML(removable) {
-  if (!S.pins.length) return '<p class="muted">Nothing pinned yet. Pin what you find in Step 2.</p>';
-  return S.pins.map((p) => '<div class="pin"><span class="sw" style="background:' + DATA.layers[p.key].color + ';margin-top:3px"></span><span style="flex:1"><strong>' + esc(p.title) + '</strong><br><span class="muted">' + esc(p.text) + '</span></span>'
-    + (removable ? '<button type="button" class="sm" data-act="unpin" data-v="' + p.id + '" aria-label="Remove ' + esc(p.title) + '">Remove</button>' : '') + '</div>').join('');
-}
-function notebookHTML() {
-  const qs = Object.keys(S.q).filter((k) => S.q[k].trim());
-  return '<div class="card"><h2>Team notebook</h2>'
-    + '<div class="box"><span class="muted" style="font-weight:700">Our questions</span>' + (qs.length ? '<ul style="margin:4px 0 0;padding-left:18px;font-size:13px">' + qs.map((k) => '<li>' + esc(S.q[k]) + '</li>').join('') + '</ul>' : '<p class="muted">Write questions in Step 1.</p>') + '</div>'
-    + '<div class="row between"><h3>Pinned evidence</h3><span class="muted">' + S.pins.length + ' pinned</span></div>' + pinsHTML(true) + '</div>';
+/* ---------- pieces ---------- */
+function statsHTML(narrow) {
+  return '<div class="' + (narrow ? 'two' : 'four') + '"><div class="stat"><b>' + S.funds + '</b><span class="muted">city funds</span></div><div class="stat"><b>' + ft(lineNow(S, false)) + ' ft</b><span class="muted">flood line today</span></div><div class="stat"><b>' + (S.beach >= 50 ? 'Wide' : S.beach >= 20 ? 'Narrow' : 'Nearly gone') + '</b><span class="muted">beach</span></div><div class="stat"><b>' + exposed(S) + '</b><span class="muted">blocks of homes on the shore' + (S.proofed ? ', ' + S.proofed + ' floodproofed' : '') + '</span></div></div>';
 }
 function rolesHTML() {
-  if (S.mode === 'solo') return '<div class="card"><h2>Playing solo</h2><p class="muted">You see all four layers. Read each one before you decide what explains the flood.</p><button type="button" class="sm" data-act="mode" data-v="group">Switch to group roles</button></div>';
-  const r = role();
-  return '<div class="card"><h2>Whose turn to look?</h2><div class="roles">' + DATA.roles.map((x) => '<button type="button" data-act="role" data-v="' + x.id + '" aria-pressed="' + (x.id === S.role) + '" class="' + (x.id === S.role ? 'on' : '') + '">' + esc(x.name) + '<span>Holds: ' + esc(DATA.layers[x.layer].name) + '</span></button>').join('') + '</div>'
-    + '<p class="muted">' + esc(r.who) + '. Placeholder character.</p>'
-    + '<div class="box" style="background:var(--tint-alert)"><span style="font-size:12px;font-weight:700;color:var(--alert)">What I have seen (placeholder)</span><p style="font-size:13px">' + esc(r.seen) + '</p></div>'
-    + '<button type="button" class="sm" data-act="mode" data-v="solo">Switch to solo play</button></div>';
+  return '<div class="card"><h2>Whose view?</h2><div class="two">' + DATA.roles.map((r) => '<button type="button" data-act="role" data-v="' + r.id + '" class="' + (r.id === S.role ? 'on' : '') + '" aria-pressed="' + (r.id === S.role) + '" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:56px;font-size:13px;text-align:left">' + esc(r.name) + '<span style="font-weight:400;font-size:12px">Watches: ' + esc(r.lens) + '</span></button>').join('') + '</div><p class="muted">Placeholder characters, to be rewritten with Imperial Beach residents.</p></div>';
+}
+function lensHTML(h) {
+  const r = DATA.roles.find((x) => x.id === S.role), prev = S.history[S.history.length - 2];
+  let body = '';
+  if (r.id === 'res') body = '<p>Water reached the street on <strong>' + h.floodDays + '</strong> of ' + h.events.length + ' big-water days. It got into homes on <strong>' + h.homeDays + '</strong> of them.</p><p class="muted">' + h.exposed + ' blocks of homes sit on the shore. ' + h.proofed + ' floodproofed. ' + h.moved + ' moved.</p>';
+  if (r.id === 'biz') body = '<p>The beach is <strong>' + (h.beachAfter >= 50 ? 'wide' : h.beachAfter >= 20 ? 'narrow' : 'nearly gone') + '</strong> after this winter' + (prev ? ' (' + (h.beachAfter < prev.beachAfter ? 'narrower' : h.beachAfter > prev.beachAfter ? 'wider' : 'the same') + ' than last year)' : '') + '.</p><p class="muted">Beach width index: ' + h.beachAfter + ' of 100. A beach under 20 brings fewer visitors and less city income.</p>';
+  if (r.id === 'city') body = '<p>Spent on actions: <strong>' + h.picks.reduce((n, id) => n + DATA.actions.find((x) => x.id === id).cost, 0) + '</strong>. Cleanup: <strong>' + h.cleanup + '</strong>. Income: <strong>' + h.income + '</strong>. Funds now: <strong>' + h.fundsAfter + '</strong>.</p>' + (h.deferred ? '<p style="color:var(--alert);font-weight:700">The city could not pay for ' + h.deferred + ' of the cleanup. Repairs are waiting.</p>' : '');
+  if (r.id === 'sci') { const w = winter(h.turn); body = '<table><tr><th>Day</th><th class="num">Tide</th><th class="num">Bulge</th><th class="num">Waves</th>' + (w.slrM ? '<th class="num">Added</th>' : '') + '<th class="num">Total</th></tr>' + w.events.map((e) => { const a = Math.max(0, e.obs - e.pred); return '<tr><td>' + esc(e.date) + '</td><td class="num">' + ft(e.obs - a) + '</td><td class="num">' + ft(a) + '</td><td class="num">' + ft(e.runup) + (e.runupReal ? '' : '*') + '</td>' + (w.slrM ? '<td class="num">' + ft(w.slrM) + '</td>' : '') + '<td class="num"><strong>' + ft(twl(e, w.slrM)) + '</strong></td></tr>'; }).join('') + '</table><p class="muted">Feet. Tide and bulge are measured. * Wave run-up is an estimate.</p>'; }
+  const key = h.turn + '_' + r.id;
+  return '<div class="card" style="border-top:6px solid ' + r.color + '"><div class="row between"><h2>' + esc(r.name) + ': ' + esc(r.lens) + '</h2><span class="muted">' + esc(r.who) + '</span></div>' + body
+    + '<label for="note_' + key + '" style="font-weight:700;font-size:13px">What I notice</label><textarea id="note_' + key + '" data-note="' + key + '" placeholder="From where I stand, this winter...">' + esc(S.notes[key] || '') + '</textarea></div>';
 }
 
-/* ---------- step views ---------- */
-const V = [];
-
-V[0] = () => {
-  const W = [['who', 'Who', 'Who is affected when the street floods?'], ['what', 'What', 'What happens on a flood day?'], ['when', 'When', 'When does it flood, and when does it not?'], ['where', 'Where', 'Where does the water get through?'], ['why', 'Why', 'Why might this be happening?'], ['how', 'How', 'How bad does it get?']];
-  return '<div class="work">'
-    + '<div class="card"><h2>The problem</h2><p style="font-size:18px;font-weight:700">' + esc(DATA.problem) + '</p>'
-    + '<p>You are a team of neighbors. Before anyone proposes a fix, your job is to understand the problem: open real days, find out what the water was doing, and decide which problem is worth solving first.</p>'
-    + '<p class="muted">To solve a problem, we first need to understand it. This game stays in the problem space on purpose.</p></div>'
-    + '<div class="card"><h2>How will you play?</h2><div class="row">'
-    + '<button type="button" data-act="mode" data-v="group" class="' + (S.mode === 'group' ? 'on' : '') + '" aria-pressed="' + (S.mode === 'group') + '">In a group with roles</button>'
-    + '<button type="button" data-act="mode" data-v="solo" class="' + (S.mode === 'solo' ? 'on' : '') + '" aria-pressed="' + (S.mode === 'solo') + '">On my own</button></div>'
-    + (S.mode === 'group' ? '<p class="muted">Each teammate takes one role. A role holds one kind of evidence. In a group of three, one person holds both Ocean Tracker and Long View Keeper.</p><div class="two">' + DATA.roles.map((r) => '<div class="box"><strong>' + esc(r.name) + '</strong><br><span class="muted">' + esc(r.who) + '. Holds: ' + esc(DATA.layers[r.layer].name) + '.</span></div>').join('') + '</div>' : '<p class="muted">You will visit all four kinds of evidence yourself.</p>') + '</div>'
-    + '<div class="card"><div class="row between"><h2>What do we need to find out?</h2><span>' + strategyTag('5W and H', 'Six question words to open up a problem.') + '</span></div>'
-    + '<p class="muted">Write questions that would help you understand the problem. You do not need all six. Questions you cannot answer yet are the useful ones.</p>'
-    + '<div class="two">' + W.map((w) => '<label for="q_' + w[0] + '" style="display:flex;flex-direction:column;gap:4px;font-weight:700">' + w[1] + '?<input type="text" id="q_' + w[0] + '" data-bind="q.' + w[0] + '" value="' + esc(S.q[w[0]]) + '" placeholder="' + esc(w[2]) + '" style="font-weight:400"></label>').join('') + '</div></div>'
-    + nextRow() + '</div>';
-};
-
-function panelHTML(slot, list, heading) {
-  const d = dayById(S[slot]), vis = visibleLayers();
-  const facts = ['waves', 'bulge', 'tide', 'base'].map((k) => {
-    const L = DATA.layers[k], holder = DATA.roles.find((r) => r.layer === k);
-    return vis.indexOf(k) >= 0 ? '<div class="box"><span class="row" style="gap:6px"><span class="sw" style="background:' + L.color + '"></span><strong style="font-size:13px">' + esc(L.name) + '</strong></span><p style="font-size:14px">' + esc(fact(k, d, 0)) + '</p></div>'
-      : '<div class="muted" style="display:flex;gap:6px;align-items:center"><span class="sw" style="background:' + L.color + '"></span>' + esc(L.name) + ': ask your ' + esc(holder.name) + '.</div>';
-  }).join('');
-  return '<div class="card"><div class="row"><strong style="font-size:13px">' + esc(heading) + '</strong>' + list.map((x) => '<button type="button" class="sm ' + (x.id === d.id ? 'on' : '') + '" data-act="day" data-slot="' + slot + '" data-v="' + x.id + '" aria-pressed="' + (x.id === d.id) + '">' + esc(x.name) + '</button>').join('') + '</div>'
-    + '<div class="row between"><h3>' + esc(d.name + ', ' + d.when) + ' <span class="muted" style="font-weight:400">(' + esc(d.winter) + ')</span></h3>' + verdictHTML(d, 0) + '</div>'
-    + sceneHTML(d, 0, vis) + facts + hoursHTML(d, 0) + '</div>';
+/* ---------- views ---------- */
+function viewStart() {
+  return '<div class="work"><div class="card"><h2>The situation</h2><p style="font-size:18px;font-weight:700">' + esc(DATA.problem) + '</p>'
+    + '<p>You are members of the Imperial Beach community. You will live through eight winters together. The first four are real: the tides and the flooding happened. The last four replay those winters with the sea level expected later this century.</p>'
+    + '<p>Before each winter, your community decides what to do with a limited budget. Then the ocean does what it did.</p></div>'
+    + '<div class="card"><h2>Four views of the same shoreline</h2><p class="muted">In a group, each person takes one view. Playing alone, look through all four. After each winter, everyone writes what they notice.</p><div class="two">' + DATA.roles.map((r) => '<div class="box" style="border-left:6px solid ' + r.color + '"><strong>' + esc(r.name) + '</strong><br><span class="muted">' + esc(r.who) + '. Watches: ' + esc(r.lens) + '.</span></div>').join('') + '</div></div>'
+    + '<div class="card"><h2>There is no winning move</h2><p>Every action helps someone and costs someone. At the end you will not get a score. You will get a record of what your community chose, what it protected, and what it gave up.</p><div class="row"><button type="button" class="dark" data-act="begin">Begin with ' + esc(DATA.winters[0].label) + '</button></div></div></div>';
 }
-V[1] = () => {
-  const wetDays = DATA.days.filter((d) => floods(d, 0)), dryDays = DATA.days.filter((d) => !floods(d, 0));
-  const nOpen = Object.keys(S.opened).length;
-  const pinBtns = visibleLayers().map((k) => {
-    const has = S.pins.some((p) => p.key === k && p.wet === S.wet && p.dry === S.dry);
-    return '<button type="button" class="' + (has ? '' : 'pri') + '" data-act="pin" data-v="' + k + '"' + (has ? ' disabled' : '') + '>' + (has ? 'Pinned: ' : 'Pin the ') + esc(DATA.layers[k].name) + ' comparison</button>';
-  }).join('');
-  return '<div class="work">'
-    + '<div class="card"><div class="row between"><h2>One day flooded. One day stayed dry. What is different?</h2><span class="muted">Feet above the ' + esc(DATA.reference) + '.</span></div>'
-    + '<p class="muted">Pick a day on each side. ' + (S.mode === 'group' ? 'Take turns: each role reads its layer for both days out loud.' : 'Read all four layers for both days.') + ' Pin a comparison when it tells you something. You have opened ' + nOpen + ' of ' + DATA.days.length + ' days.</p></div>'
-    + '<div class="two">' + panelHTML('wet', wetDays, 'A day that flooded') + panelHTML('dry', dryDays, 'A day that stayed dry') + '</div>'
-    + '<div class="card"><div class="row">' + pinBtns + '</div>'
-    + '<div class="row">' + Object.keys(DATA.layers).map((k) => '<span class="row" style="gap:6px;font-size:13px"><span class="sw" style="background:' + DATA.layers[k].color + '"></span><strong>' + esc(DATA.layers[k].name) + '</strong> <span class="muted">' + esc(DATA.layers[k].scale) + '</span></span>').join('') + '</div></div>'
-    + nextRow() + '</div><aside class="side">' + rolesHTML() + notebookHTML() + '</aside>';
-};
-
-V[2] = () => {
-  const rows = [['what', 'What', 'What is happening on flood days?', 'What is not happening on dry days?'], ['when', 'When', 'When does it flood? Time of day, time of year, kind of winter.', 'When does it not flood, even with a high tide or big waves?'], ['where', 'Where', 'Where does the water get through?', 'Where does it stay dry?'], ['extent', 'How much', 'How high does the water get? For how many hours?', 'How close do the dry days come?']];
-  const cell = (r, c, ph) => '<textarea id="kt_' + r + '_' + c + '" data-bind="kt.' + r + '_' + c + '" placeholder="' + esc(ph) + '" aria-label="' + esc(r + ' ' + c) + '">' + esc(S.kt[r + '_' + c] || '') + '</textarea>';
-  return '<div class="work">'
-    + '<div class="card"><div class="row between"><h2>Compare Is and Is Not</h2><span>' + strategyTag('KT Analysis', 'Use it when a problem shows up in some situations and not others.') + '</span></div>'
-    + '<p class="muted">You have been comparing flood days with dry days. Now write the comparison down. The last column is the one that matters: what is the difference that explains it?</p>'
-    + '<div class="kt"><span></span><span class="hd" style="color:var(--alert)">Is (flood days)</span><span class="hd" style="color:var(--sea)">Is not (dry days)</span><span class="hd">Distinction</span>'
-    + rows.map((r) => '<span class="hd">' + r[1] + '</span>' + cell(r[0], 'is', r[2]) + cell(r[0], 'not', r[3]) + cell(r[0], 'dist', 'What is different?')).join('') + '</div></div>'
-    + '<div class="card"><h3>A check on your thinking</h3><p style="font-size:14px">Look at your pins. Is there one layer that is high on every flood day and low on every dry day? If not, what combination do the flood days share?</p>'
-    + '<label for="kt_sum" class="muted" style="font-weight:700">Our best explanation so far</label><textarea id="kt_sum" data-bind="kt.sum" placeholder="On the days it flooded...">' + esc(S.kt.sum || '') + '</textarea></div>'
-    + nextRow() + '</div><aside class="side">' + notebookHTML() + '</aside>';
-};
-
-function evLabel(id) { const p = S.pins.find((x) => x.id === id); if (p) return p.title; const s = DATA.science.find((x) => x.id === id); return s ? s.label : null; }
-function nodeHTML(n, idx) {
-  const kids = S.map.filter((x) => x.parent === n.id);
-  const kidsHTML = kids.length ? '<ul>' + kids.map((k, i) => nodeHTML(k, i)).join('') + '</ul>' : '';
-  if (n.id === 'root') return '<li><div class="node root">' + esc(n.text) + '<button type="button" class="sm" data-act="addnode" data-v="root" style="color:var(--ink);align-self:center">Add a cause: ' + (kids.length ? 'Why else?' : 'Why?') + '</button></div>' + kidsHTML + '</li>';
-  const evs = n.ev.map((id) => ({ id: id, label: evLabel(id) })).filter((e) => e.label);
-  const opts = '<option value="">Add evidence...</option>' + (S.pins.length ? '<optgroup label="Our pins">' + S.pins.map((p) => '<option value="' + p.id + '">' + esc(p.title) + '</option>').join('') + '</optgroup>' : '') + '<optgroup label="From the unit">' + DATA.science.map((s) => '<option value="' + s.id + '">' + esc(s.label) + '</option>').join('') + '</optgroup>';
-  return '<li><span class="edge" style="background:' + (idx === 0 ? 'var(--sea)' : 'var(--alert)') + '">' + (idx === 0 ? 'Why?' : 'Why else?') + '</span>'
-    + '<div class="node' + (evs.length ? '' : ' q') + '"><textarea data-bind="mapText.' + n.id + '" aria-label="Cause" placeholder="Because...">' + esc(n.text) + '</textarea>'
-    + (evs.length ? '<div class="chips">' + evs.map((e) => '<span class="chip">' + esc(e.label) + '<button type="button" data-act="rmev" data-n="' + n.id + '" data-v="' + e.id + '" aria-label="Remove evidence">x</button></span>').join('') + '</div>' : '<span style="font-size:12px;font-weight:700;color:var(--alert)">? Assumption. Needs evidence.</span>')
-    + '<select data-act="addev" data-n="' + n.id + '" aria-label="Add evidence to this cause">' + opts + '</select>'
-    + '<div class="row" style="gap:4px"><button type="button" class="sm" data-act="addnode" data-v="' + n.id + '">' + (kids.length ? 'Why else?' : 'Why?') + '</button><button type="button" class="sm" data-act="rmnode" data-v="' + n.id + '">Remove</button></div></div>' + kidsHTML + '</li>';
+function viewDecide() {
+  const w = winter(S.turn), spent = S.picks.reduce((n, id) => n + DATA.actions.find((x) => x.id === id).cost, 0);
+  const acts = DATA.actions.map((a) => { const sel = S.picks.indexOf(a.id) >= 0, c = canPick(a, S, S.picks); const v = DATA.voices[a.id] || {}; const vr = Object.keys(v)[0];
+    return '<button type="button" class="act' + (sel ? ' sel' : '') + '" data-act="pick" data-v="' + a.id + '" aria-pressed="' + sel + '"' + (c.ok ? '' : ' disabled') + '><span class="row between"><strong>' + esc(a.name) + '</strong><span class="cost" aria-label="Cost ' + a.cost + '">' + costStr(a.cost) + '</span></span><span style="font-size:13px">' + esc(a.blurb) + '</span><span class="muted">' + esc(a.effect) + '</span>' + (c.ok ? '' : '<span style="font-size:12px;font-weight:700;color:var(--alert)">' + esc(c.why) + '</span>') + '</button>'; }).join('');
+  const voices = S.picks.length ? S.picks.map((id) => Object.keys(DATA.voices[id] || {}).map((rid) => { const r = DATA.roles.find((x) => x.id === rid); return '<div class="voice" style="border-color:' + r.color + '"><strong>' + esc(r.name) + ':</strong> ' + esc(DATA.voices[id][rid]) + '</div>'; }).join('')).join('') : '<p class="muted">Pick an action to hear from the community.</p>';
+  return '<div class="work"><div class="card"><div class="row between"><h2>Before ' + esc(w.label) + '</h2><span class="muted">Winter ' + (S.turn + 1) + ' of ' + N + '</span></div>'
+    + (w.replayOf ? '<p>This winter replays the tides and waves of <strong>' + esc(w.replayOf) + '</strong>, with sea level <strong>' + w.slrFt + ' ft higher</strong> than in 2000. <span class="badge real">State guidance, San Diego Bay</span></p>' : (w.note ? '<p>' + esc(w.note) + '</p>' : ''))
+    + '<p class="muted">What the community knows ahead of time: the tides. They are predictable years in advance. Waves are not.</p>'
+    + '<table><tr><th>Predicted high tide <span class="badge real">NOAA prediction</span></th><th class="num">Height above average sea level</th></tr>' + w.events.map((e) => '<tr><td>' + esc(e.date.replace(/, \d{4}/, '')) + '</td><td class="num">' + ft(e.pred + w.slrM) + ' ft</td></tr>').join('') + '</table>' + statsHTML() + '</div>'
+    + '<div class="card"><div class="row between"><h2>What will the community do this year?</h2><span><strong>Funds: ' + (S.funds - spent) + '</strong> <span class="muted">of ' + S.funds + ' left</span></span></div><p class="muted">Choose any actions you can afford, or none and save the funds. Costs and effects are estimates. <span class="badge est">Estimate</span></p><div class="two">' + acts + '</div>'
+    + '<div class="row between"><span class="muted">' + (S.picks.length ? S.picks.length + ' chosen' : 'Nothing chosen. Funds carry over.') + '</span><button type="button" class="dark" data-act="play">Live through ' + esc(w.label) + '</button></div></div></div>'
+    + '<aside class="side"><div class="card"><h2>Voices</h2>' + voices + '<p class="muted">Placeholder voices.</p></div>' + historyHTML() + '</aside>';
 }
-function mapStats() {
-  const nodes = S.map.filter((n) => n.id !== 'root');
-  const depth = (n) => (n.parent ? 1 + depth(S.map.find((x) => x.id === n.parent)) : 0);
-  return { causes: nodes.length, branches: S.map.filter((n) => n.parent === 'root').length, deep: nodes.reduce((m, n) => Math.max(m, depth(n)), 0), unsup: nodes.filter((n) => !n.ev.some((id) => evLabel(id))).length };
+function viewResult() {
+  const h = S.history[S.history.length - 1], w = winter(h.turn), ei = Math.min(S.eventIdx || 0, w.events.length - 1), e = w.events[ei], hv = h.events[ei];
+  const stNow = { beach: h.beachAfter, hasDune: S.hasDune, moved: h.moved, proofed: h.proofed };
+  const anom = Math.max(0, e.obs - e.pred);
+  return '<div class="work"><div class="card"><div class="row between"><h2>' + esc(w.label) + ': what happened</h2><span class="pill" style="background:' + (h.floodDays ? 'var(--alert);color:#fff' : 'var(--tint-sea);color:var(--sea)') + '">Water reached the street on ' + h.floodDays + ' of ' + h.events.length + ' days</span></div>'
+    + '<p class="muted">Your community chose: ' + (h.picks.length ? h.picks.map((id) => esc(DATA.actions.find((x) => x.id === id).name.toLowerCase())).join('; ') : 'no new action') + '. The flood line this winter was ' + ft(h.line) + ' ft.</p>'
+    + '<div class="row">' + w.events.map((x, i) => '<button type="button" class="sm ' + (i === ei ? 'on' : '') + '" data-act="event" data-v="' + i + '" aria-pressed="' + (i === ei) + '">' + esc(x.date.replace(/, \d{4}/, '')) + (h.events[i].flooded ? ' · flooded' : ' · dry') + '</button>').join('') + '</div>'
+    + '<div class="two"><div>' + sceneHTML(e, w.slrM, h.line, stNow) + '</div><div style="display:flex;flex-direction:column;gap:8px">'
+    + '<h3>' + esc(e.date.replace(/, \d{4}/, w.replayOf ? '' : '$&')) + (w.replayOf ? ' (replayed)' : '') + '</h3>'
+    + '<p>' + (hv.flooded ? 'Water went <strong>' + ft(hv.over) + ' ft over</strong> the flood line.' : 'Water stayed <strong>' + ft(-hv.over) + ' ft below</strong> the flood line.') + (hv.wetBlocks ? ' It got into homes on ' + hv.wetBlocks + (hv.wetBlocks === 1 ? ' block.' : ' blocks.') : hv.flooded ? ' Homes stayed dry inside.' : '') + '</p>'
+    + '<table><tr><td><span class="sw" style="background:#1D4E89"></span> Tide <span class="badge real">Measured</span></td><td class="num">' + ft(e.obs - anom) + ' ft</td></tr><tr><td><span class="sw" style="background:#7DB9DE"></span> Ocean bulge <span class="badge real">Measured</span></td><td class="num">' + ft(anom) + ' ft</td></tr>' + (w.slrM ? '<tr><td><span class="sw" style="background:#5B6B78"></span> Added sea level <span class="badge real">Scenario</span></td><td class="num">' + ft(w.slrM) + ' ft</td></tr>' : '') + '<tr><td><span class="sw" style="background:#B8500C"></span> Wave run-up <span class="badge ' + (e.runupReal ? 'real">Published' : 'est">Estimate') + '</span></td><td class="num">' + ft(e.runup) + ' ft</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>' + ft(twl(e, w.slrM)) + ' ft</strong></td></tr></table>'
+    + (h.noBeach ? '<p style="font-size:13px;color:var(--alert);font-weight:700">With the beach nearly gone, waves ran about 1 ft higher than shown.</p>' : '')
+    + (!w.replayOf ? '<div class="box"><span class="muted" style="font-weight:700">What really happened that day</span><p style="font-size:13px">Flooding was reported at ' + esc(e.where) + '. ' + esc(e.quote || '') + '</p></div>' : '<div class="box"><p style="font-size:13px">Same tide and waves as the real day. Only sea level is different.</p></div>')
+    + '</div></div></div>'
+    + lensHTML(h)
+    + '<div class="row between"><span class="muted">Each view writes what it notices, then move on.</span><button type="button" class="dark" data-act="next">' + (S.turn + 1 < N ? 'On to ' + esc(DATA.winters[S.turn + 1].label.replace(/^A /, 'a ')) : 'See the record of your eight winters') + '</button></div></div>'
+    + '<aside class="side">' + rolesHTML() + '<div class="card"><h2>After this winter</h2>' + statsHTML(true) + '</div>' + historyHTML() + '</aside>';
 }
-V[3] = () => {
-  const st = mapStats(), d = dayById(S.ahead.day), sc = scen(S.ahead.scen);
-  const unused = S.pins.filter((p) => !S.map.some((n) => n.ev.indexOf(p.id) >= 0));
-  const strip = DATA.days.map((x) => { const w = floods(x, sc.add); return '<div style="background:' + (w ? 'var(--alert);color:#fff' : 'var(--tint-sea);color:var(--sea)') + '">' + esc(x.name.replace('Day ', 'D')) + '<br>' + (w ? 'Flood' : 'Dry') + '</div>'; }).join('');
-  const nFlood = DATA.days.filter((x) => floods(x, sc.add)).length;
-  return '<div class="work">'
-    + '<div class="card"><div class="row between"><h2>Our Why / Why Else map</h2><span>' + strategyTag('Why / Why Else', 'Why digs deeper. Why else branches wider.') + '</span></div>'
-    + '<p class="muted">Add causes under the problem. Under each cause, ask Why again. Attach evidence to every cause you can. A cause with no evidence keeps its question mark until you check it.</p>'
-    + (unused.length ? '<div class="box"><span class="muted" style="font-weight:700">Pins you have not used yet</span><div class="row" style="margin-top:6px">' + unused.map((p) => '<button type="button" class="sm" data-act="pin2node" data-v="' + p.id + '">Start a branch from: ' + esc(p.title) + '</button>').join('') + '</div></div>' : '')
-    + '<div class="treewrap"><ul class="tree">' + nodeHTML(S.map[0], 0) + '</ul></div>'
-    + '<p style="font-size:13px"><strong>Map check:</strong> ' + st.branches + (st.branches === 1 ? ' branch' : ' branches') + ', up to ' + st.deep + (st.deep === 1 ? ' layer' : ' layers') + ' deep. ' + (st.causes - st.unsup) + ' of ' + st.causes + ' causes have evidence. ' + (st.unsup ? st.unsup + ' still to check.' : '') + (st.branches < 3 ? ' Try for at least three branches.' : '') + '</p></div>'
-    + '<div class="card"><div class="row between"><h2>Glance ahead: the same days with higher sea level</h2><div class="row">' + DATA.scenarios.map((x) => '<button type="button" class="sm ' + (x.id === sc.id ? 'on' : '') + '" data-act="scen" data-v="' + x.id + '" aria-pressed="' + (x.id === sc.id) + '">' + esc(x.label + (x.add ? ' (+' + f1(x.add) + ' ft)' : '')) + '</button>').join('') + '</div></div>'
-    + '<p class="muted">Same tides, same waves, same ocean bulge. Only the baseline changes. Sample sea level steps.</p>'
-    + '<div class="daystrip">' + strip + '</div><p style="font-size:14px"><strong>' + nFlood + ' of ' + DATA.days.length + ' days flood</strong> with ' + esc(sc.label === 'Today' ? "today's" : sc.label) + ' sea level.</p>'
-    + '<div class="two"><div style="display:flex;flex-direction:column;gap:8px"><div class="row"><label for="aheadDay" style="font-weight:700;font-size:13px">Look closer at</label><select id="aheadDay" data-act="aheadday" style="width:auto">' + DATA.days.map((x) => '<option value="' + x.id + '"' + (x.id === d.id ? ' selected' : '') + '>' + esc(x.name + ', ' + x.when) + '</option>').join('') + '</select>' + verdictHTML(d, sc.add) + '</div>' + sceneHTML(d, sc.add, ['base']) + '</div>'
-    + '<div style="display:flex;flex-direction:column;gap:8px">' + hoursHTML(d, sc.add) + '<div class="box"><p style="font-size:14px">The problem says flooding is happening <strong>more frequently</strong>. What on this screen explains that word? Where does it belong on your map?</p></div>'
-    + '<button type="button" class="pri" data-act="pinahead">Pin this replay as evidence</button></div></div></div>'
-    + nextRow() + '</div><aside class="side">' + notebookHTML() + '</aside>';
-};
-
-const TRIG = [
-  { id: 'issue', name: 'Issue', q: 'Why is this an issue?', move: 'Moves up the map, to why anyone cares.', color: 'var(--sea)', bg: 'var(--tint-sea)' },
-  { id: 'persist', name: 'Persist', q: 'Assume this was solved as best as possible. Why does the issue persist?', move: 'Moves sideways, to causes that would still be at work.', color: 'var(--alert)', bg: 'var(--tint-alert)' },
-  { id: 'okay', name: 'Okay', q: 'How can I make it okay not to solve the problem I think I have? What is the new problem I need to solve?', move: 'Moves sideways, to a different problem worth solving.', color: 'var(--ok)', bg: 'var(--tint-ok)' }
-];
-function sentence() {
-  const f = S.frame;
-  return 'Develop a method for <strong>' + (esc(f.obj) || '[objective]') + '</strong> that <strong>' + (esc(f.crit) || '[success criteria]') + '</strong> while <strong>' + (esc(f.cons) || '[constraints]') + '</strong>.';
+function historyHTML() {
+  if (!S.history.length) return '';
+  return '<div class="card"><h2>The record so far</h2><table><tr><th>Winter</th><th class="num">Street flooded</th><th class="num">Homes wet</th><th class="num">Funds</th></tr>' + S.history.map((h) => '<tr><td>' + esc(h.label.replace('Winter ', '').replace('A winter ', '')) + '</td><td class="num">' + h.floodDays + ' of ' + h.events.length + '</td><td class="num">' + h.homeDays + '</td><td class="num">' + h.fundsAfter + '</td></tr>').join('') + '</table></div>';
 }
-V[4] = () => {
-  const P = S.pivot, nodes = S.map.filter((n) => n.id !== 'root' && n.text.trim());
-  const chk = (k, label, note) => '<label for="pv_' + k + '" style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:14px"><input type="checkbox" id="pv_' + k + '" data-bind="pivot.' + k + '"' + (P[k] ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px"><span><strong>' + label + '</strong><br><span class="muted">' + note + '</span></span></label>';
-  return '<div class="work">'
-    + '<div class="card"><div class="row between"><h2>Where do we pivot from?</h2><span>' + strategyTag('Problem Pivot', 'Use it when a problem cannot be solved within your time, tools or limits.') + '</span></div>'
-    + '<p class="muted">Some causes on your map are too big to change in under a year with what the city can afford. Pick one. It stays on your map. A pivot adds another angle of attack.</p>'
-    + (nodes.length ? '<label for="pvnode" style="font-weight:700;font-size:13px">The cause we cannot solve as stated</label><select id="pvnode" data-bind="pivot.node"><option value="">Choose a cause from our map...</option>' + nodes.map((n) => '<option value="' + n.id + '"' + (n.id === P.node ? ' selected' : '') + '>' + esc(n.text) + '</option>').join('') + '</select>' : '<p style="color:var(--alert);font-weight:700">Your map has no causes yet. Go back to Step 4 and add some.</p>')
-    + '</div>'
-    + '<div class="card"><h2>Three triggers</h2><p class="muted">Try one or more. Each asks a different question about the cause you picked. Then mark the reframed problem you want to carry forward.</p><div class="trig">'
-    + TRIG.map((t) => '<div style="background:' + t.bg + ';border-color:' + (P.chosen === t.id ? t.color : 'transparent') + '"><strong style="font-size:16px;color:' + t.color + '">' + t.name + ' trigger</strong><span style="font-size:14px;font-weight:700">' + esc(t.q) + '</span><span class="muted">' + esc(t.move) + '</span>'
-      + '<label for="re_' + t.id + '" class="muted" style="font-weight:700">Reframed problem</label><textarea id="re_' + t.id + '" data-bind="pivot.re.' + t.id + '" placeholder="The new problem is...">' + esc(P.re[t.id]) + '</textarea>'
-      + '<button type="button" class="sm ' + (P.chosen === t.id ? 'on' : '') + '" data-act="choose" data-v="' + t.id + '" aria-pressed="' + (P.chosen === t.id) + '">' + (P.chosen === t.id ? 'We are carrying this one forward' : 'Carry this one forward') + '</button></div>').join('') + '</div>'
-    + '<label for="pvwhy" style="font-weight:700;font-size:13px">Why that trigger fit</label><textarea id="pvwhy" data-bind="pivot.why" placeholder="We chose this trigger because...">' + esc(P.why) + '</textarea></div>'
-    + '<div class="two"><div class="card"><h2>Does it fit our limits?</h2>' + chk('helps', 'Helps Imperial Beach', 'Who is better off, and how would we know?') + chk('year', 'Can be done in under a year', 'What makes us think so?') + chk('afford', 'Affordable for the city', 'What would it take?')
-    + '<label for="pvcost" style="font-weight:700;font-size:13px">Our cost guess</label><select id="pvcost" data-bind="pivot.cost"><option value="">Choose...</option>' + [['1', 'Low: people and time the city already has'], ['2', 'Medium: a project the city could budget for'], ['3', 'High: needs outside funding']].map((o) => '<option value="' + o[0] + '"' + (P.cost === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>'
-    + '<div class="card"><h2>Before you finish</h2><label for="pvburden" style="font-weight:700;font-size:13px">Who carries the cost of this reframe?</label><textarea id="pvburden" data-bind="pivot.burden" placeholder="Who still lives with the flooding? Who is asked to change?">' + esc(P.burden) + '</textarea>'
-    + '<label for="pvuns" style="font-weight:700;font-size:13px">What does it leave unsolved?</label><textarea id="pvuns" data-bind="pivot.unsolved" placeholder="What stays on our map?">' + esc(P.unsolved) + '</textarea></div></div>'
-    + '<div class="card"><h2>Our refined problem</h2><p class="muted">Develop a method for [objective] that [success criteria] while [constraints]. Keep solutions out of it: say what "solved" looks like, how you would measure it, and what is limited.</p>'
-    + '<div class="three">'
-    + [['obj', 'Objective', 'What does solved look like?', 'var(--tint-sea)'], ['crit', 'Success criteria', 'How would we measure it?', 'var(--tint-ok)'], ['cons', 'Constraints', 'What is limited? What must we avoid?', 'var(--tint-alert)']].map((x) => '<label for="fr_' + x[0] + '" class="box" style="background:' + x[3] + ';display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px">' + x[1] + '<textarea id="fr_' + x[0] + '" data-bind="frame.' + x[0] + '" data-live="sentence" placeholder="' + x[2] + '" style="font-weight:400">' + esc(S.frame[x[0]]) + '</textarea></label>').join('') + '</div>'
-    + '<div id="sentence" style="border:2px solid var(--ink);border-radius:8px;padding:12px;font-size:16px">' + sentence() + '</div>'
-    + '<label for="fr_plain" style="font-weight:700;font-size:13px">In our own words, and why it is worth solving for Imperial Beach</label><textarea id="fr_plain" data-bind="frame.plain" placeholder="The real problem is... It is worth solving because...">' + esc(S.frame.plain) + '</textarea></div>'
-    + nextRow() + '</div><aside class="side">' + notebookHTML() + '</aside>';
-};
-
-V[5] = () => {
-  const st = mapStats(), tried = TRIG.filter((t) => S.pivot.re[t.id].trim()).length;
-  const tile = (n, label) => '<div class="box" style="text-align:center"><div style="font-size:26px;font-weight:700">' + n + '</div><div class="muted">' + label + '</div></div>';
-  return '<div class="work">'
-    + '<div class="card"><h2>What your team did</h2><p class="muted">There is no score. This is a record of how far you explored the problem before choosing one to solve.</p>'
-    + '<div class="five">' + tile(Object.keys(S.opened).length + ' of ' + DATA.days.length, 'days opened') + tile(S.pins.length, 'pieces of evidence pinned') + tile(st.branches, 'branches on the map') + tile(st.unsup, 'assumptions still to check') + tile(tried + ' of 3', 'triggers tried') + '</div></div>'
-    + '<div class="card"><h2>Take your work to the project slides</h2><p class="muted">Each button makes an image for the Imperial Beach Flooding Project slides. If a download does not start, the image opens here and you can save or screenshot it.</p>'
-    + '<div class="row"><button type="button" class="pri" data-act="export" data-v="map">Problem map image (slides 4 and 5)</button><button type="button" class="pri" data-act="export" data-v="pivot">Pivot record image (slide 5)</button><button type="button" class="pri" data-act="export" data-v="statement">Problem statement image (slide 6)</button></div>'
-    + '<div class="row"><button type="button" data-act="copytext">Copy all our writing as text</button></div></div>'
-    + '<div class="card"><h2>What comes next</h2><p style="font-size:14px">You now have a refined problem and the evidence behind it. In your project you will brainstorm solutions to that problem. Keep asking: does this solution fit the evidence from the days we opened?</p>'
-    + '<div class="row"><button type="button" data-act="reset">Start over with a blank notebook</button></div></div>'
-    + nextRow() + '</div><aside class="side">' + notebookHTML() + '</aside>';
-};
+function viewEnd() {
+  const tot = (k) => S.history.reduce((n, h) => n + h[k], 0), count = (id) => S.history.filter((h) => h.picks.indexOf(id) >= 0).length;
+  const Q = [['q1', 'What did your community protect? What did it give up?'], ['q2', 'Which view (resident, business owner, city staff, scientist) was hardest to satisfy, and why?'], ['q3', 'What changed between the real winters and the future ones? What in the data shows it?'], ['q4', 'What does this game leave out that a real community would have to face?']];
+  return '<div class="work"><div class="card"><h2>The record of your eight winters</h2><p class="muted">There is no score. This is what your community chose and what followed.</p>'
+    + '<div class="four"><div class="stat"><b>' + tot('floodDays') + '</b><span class="muted">days water reached the street</span></div><div class="stat"><b>' + tot('homeDays') + '</b><span class="muted">days water got into homes</span></div><div class="stat"><b>' + (S.beach >= 50 ? 'Wide' : S.beach >= 20 ? 'Narrow' : 'Nearly gone') + '</b><span class="muted">beach at the end</span></div><div class="stat"><b>' + exposed(S) + ' of ' + DATA.blocks + '</b><span class="muted">blocks of homes still on the shore</span></div></div>'
+    + '<div style="overflow-x:auto"><table><tr><th>Winter</th><th>What the community did</th><th class="num">Flood line</th><th class="num">Street flooded</th><th class="num">Homes wet</th><th class="num">Beach</th><th class="num">Funds</th></tr>' + S.history.map((h) => '<tr><td>' + esc(h.label) + '</td><td>' + (h.picks.length ? h.picks.map((id) => esc(DATA.actions.find((x) => x.id === id).name)).join('; ') : 'Saved funds') + '</td><td class="num">' + ft(h.line) + ' ft</td><td class="num">' + h.floodDays + ' of ' + h.events.length + '</td><td class="num">' + h.homeDays + '</td><td class="num">' + h.beachAfter + '</td><td class="num">' + h.fundsAfter + '</td></tr>').join('') + '</table></div>'
+    + '<p class="muted">Actions used: ' + DATA.actions.map((a) => esc(a.name) + ' ' + count(a.id) + ' times').join('. ') + '.</p></div>'
+    + '<div class="card"><h2>Talk it over</h2>' + Q.map((q) => '<label for="' + q[0] + '" style="font-weight:700;font-size:14px">' + q[1] + '</label><textarea id="' + q[0] + '" data-reflect="' + q[0] + '">' + esc(S.reflect[q[0]] || '') + '</textarea>').join('') + '</div>'
+    + '<div class="card"><h2>What each view noticed</h2>' + DATA.roles.map((r) => { const notes = S.history.map((h) => ({ l: h.label, t: S.notes[h.turn + '_' + r.id] })).filter((x) => x.t && x.t.trim()); return '<div class="voice" style="border-color:' + r.color + '"><strong>' + esc(r.name) + '</strong>' + (notes.length ? '<ul style="margin:4px 0 0;padding-left:18px">' + notes.map((x) => '<li><span class="muted">' + esc(x.l) + ':</span> ' + esc(x.t) + '</li>').join('') + '</ul>' : ' <span class="muted">wrote nothing.</span>') + '</div>'; }).join('') + '</div>'
+    + '<div class="row"><button type="button" class="pri" data-act="copy">Copy our record as text</button><button type="button" data-act="again">Play again and choose differently</button></div></div>';
+}
 
 /* ---------- render and events ---------- */
 const app = $('#app');
-function renderSteps() {
-  $('#steps').innerHTML = STEPS.map((s, i) => '<button type="button" data-go="' + i + '" class="' + (i === S.step ? 'cur' : i < S.step ? 'done' : '') + '"' + (i === S.step ? ' aria-current="step"' : '') + '>' + (i + 1) + ' ' + esc(s) + '</button>').join('') + '<span class="muted" style="margin-left:auto">Problem: ' + esc(DATA.problem) + '</span>';
-}
-function render(keepScroll) {
-  const y = window.scrollY, tw = $('.treewrap'), tx = tw ? tw.scrollLeft : 0;
-  renderSteps(); app.innerHTML = V[S.step](); save();
-  if (keepScroll) { window.scrollTo(0, y); const t2 = $('.treewrap'); if (t2) t2.scrollLeft = tx; } else window.scrollTo(0, 0);
+function render(keep) {
+  const y = window.scrollY;
+  $('#ledger').innerHTML = DATA.winters.map((w, i) => '<span class="t ' + (S.phase !== 'start' && S.phase !== 'end' && i === S.turn ? 'cur' : i < S.history.length ? 'done' : '') + '">' + (i + 1) + ' ' + esc(w.label.replace('Winter ', '').replace('A winter ', '')) + '</span>').join('') + '<span class="muted" style="margin-left:auto">' + esc(DATA.problem) + '</span>';
+  app.innerHTML = S.phase === 'start' ? viewStart() : S.phase === 'decide' ? viewDecide() : S.phase === 'result' ? viewResult() : viewEnd();
+  save(); window.scrollTo(0, keep ? y : 0);
 }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, 3200); }
-$('#steps').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { S.step = +b.dataset.go; render(); } });
+let againArmed = false;
+app.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'begin') { S.phase = 'decide'; render(); return; }
+  if (a === 'pick') { const i = S.picks.indexOf(v); if (i >= 0) S.picks.splice(i, 1); else S.picks.push(v); render(true); return; }
+  if (a === 'play') { S.eventIdx = 0; playWinter(); const h = S.history[S.history.length - 1]; S.eventIdx = Math.max(0, h.events.reduce((best, x, i) => (x.twl > h.events[best].twl ? i : best), 0)); render(); return; }
+  if (a === 'event') { S.eventIdx = +v; render(true); return; }
+  if (a === 'role') { S.role = v; render(true); return; }
+  if (a === 'next') { if (S.turn + 1 < N) { S.turn += 1; S.phase = 'decide'; } else S.phase = 'end'; render(); return; }
+  if (a === 'copy') { copyText(); return; }
+  if (a === 'again') { if (!againArmed) { againArmed = true; b.textContent = 'Click again to clear this record'; return; } againArmed = false; S = fresh(); render(); }
+});
+app.addEventListener('input', (ev) => { const el = ev.target; if (el.dataset.note) S.notes[el.dataset.note] = el.value; if (el.dataset.reflect) S.reflect[el.dataset.reflect] = el.value; save(); });
 
-function pinTitle(key, wet, dry) { return DATA.layers[key].name + ', ' + dayById(wet).name + ' and ' + dayById(dry).name; }
-let resetArmed = false;
-app.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-act]'); if (!b) return;
-  const a = b.dataset.act, v = b.dataset.v;
-  if (a === 'go') { S.step = +v; render(); return; }
-  if (a === 'mode') S.mode = v;
-  if (a === 'role') S.role = v;
-  if (a === 'day') { S[b.dataset.slot] = v; S.opened[v] = true; }
-  if (a === 'pin') { const w = dayById(S.wet), d = dayById(S.dry); S.pins.push({ id: uid(), key: v, wet: S.wet, dry: S.dry, title: pinTitle(v, S.wet, S.dry), text: v === 'base' ? fact('base', w, 0) : w.name + ' (flooded): ' + fact(v, w, 0) + ' ' + d.name + ' (dry): ' + fact(v, d, 0) }); toast('Pinned to the team notebook.'); }
-  if (a === 'unpin') { S.pins = S.pins.filter((p) => p.id !== v); S.map.forEach((n) => { n.ev = n.ev.filter((id) => id !== v); }); }
-  if (a === 'addnode') S.map.push({ id: uid(), parent: v, text: '', ev: [] });
-  if (a === 'rmnode') { const kill = [v]; let grew = true; while (grew) { grew = false; S.map.forEach((n) => { if (kill.indexOf(n.parent) >= 0 && kill.indexOf(n.id) < 0) { kill.push(n.id); grew = true; } }); } S.map = S.map.filter((n) => kill.indexOf(n.id) < 0); if (kill.indexOf(S.pivot.node) >= 0) S.pivot.node = ''; }
-  if (a === 'rmev') { const n = S.map.find((x) => x.id === b.dataset.n); n.ev = n.ev.filter((id) => id !== v); }
-  if (a === 'pin2node') { const p = S.pins.find((x) => x.id === v), same = S.map.find((n) => n.parent === 'root' && n.text === DATA.layers[p.key].cause); if (same) same.ev.push(p.id); else S.map.push({ id: uid(), parent: 'root', text: DATA.layers[p.key].cause, ev: [p.id] }); }
-  if (a === 'scen') S.ahead.scen = v;
-  if (a === 'pinahead') { const sc = scen(S.ahead.scen), n = DATA.days.filter((x) => floods(x, sc.add)).length, n0 = DATA.days.filter((x) => floods(x, 0)).length; S.pins.push({ id: uid(), key: 'base', wet: S.ahead.day, dry: S.ahead.day, title: 'Baseline, ' + sc.label + ' replay', text: 'With ' + (sc.add ? sc.label + ' sea level (+' + f1(sc.add) + ' ft)' : "today's sea level") + ', ' + n + ' of ' + DATA.days.length + ' days flood. Today it is ' + n0 + '.' }); toast('Replay pinned.'); }
-  if (a === 'choose') S.pivot.chosen = S.pivot.chosen === v ? '' : v;
-  if (a === 'export') { exportImage(v); return; }
-  if (a === 'copytext') { copyText(); return; }
-  if (a === 'reset') { if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to erase everything'; b.style.borderColor = 'var(--alert)'; return; } resetArmed = false; S = fresh(); render(); return; }
-  render(true);
-});
-app.addEventListener('change', (e) => {
-  const el = e.target;
-  if (el.dataset.act === 'addev' && el.value) { const n = S.map.find((x) => x.id === el.dataset.n); if (n.ev.indexOf(el.value) < 0) n.ev.push(el.value); render(true); return; }
-  if (el.dataset.act === 'aheadday') { S.ahead.day = el.value; S.opened[el.value] = true; render(true); return; }
-});
-app.addEventListener('input', (e) => {
-  const el = e.target, p = el.dataset.bind; if (!p) return;
-  if (p.indexOf('mapText.') === 0) { const n = S.map.find((x) => x.id === p.slice(8)); if (n) n.text = el.value; }
-  else setPath(p, el.type === 'checkbox' ? el.checked : el.value);
-  if (el.dataset.live === 'sentence') $('#sentence').innerHTML = sentence();
-  save();
-});
-
-/* ---------- dialogs ---------- */
 function openDlg(html) { $('#dlgBody').innerHTML = html; const d = $('#dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
 $('#dlgClose').addEventListener('click', () => { const d = $('#dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
-$('#btnAssume').addEventListener('click', () => openDlg('<h2>What this game assumes</h2><p class="muted">Every game teaches through its rules. These are ours. Challenge them.</p><ul>'
-  + '<li><strong>Four layers add up.</strong> Water height is tide plus ocean bulge plus wave run-up plus the baseline. Real coasts are messier: sand moves, storms push water, and waves change with depth.</li>'
-  + '<li><strong>One wall height.</strong> The game uses a single line the water has to cross. The real shoreline has many heights.</li>'
-  + '<li><strong>Tomorrow looks like today, only higher.</strong> The 2050 and 2100 replays add sea level to the same day. They do not change the waves or the beach.</li>'
-  + '<li><strong>Ocean flooding only.</strong> Tijuana River flooding and water quality matter in Imperial Beach and are not in this version.</li>'
-  + '<li><strong>The residents are placeholders.</strong> The four roles and what they say were written by the designers. People who live in Imperial Beach will rewrite them.</li>'
-  + '<li><strong>The limits come from the unit.</strong> "Under a year" and "affordable for the city" are the unit\'s limits. A city planner might set different ones.</li></ul>'));
-$('#btnData').addEventListener('click', () => openDlg('<h2>Where the data comes from</h2><p><strong>Right now, nowhere real.</strong> Every day, height and sea level step in this draft is a sample made up to test the game.</p><p class="muted">What the finished game will use:</p><ul>'
-  + '<li><strong>Tide:</strong> predictions from tide gauges at San Diego Bay and La Jolla. Imperial Beach has no tide gauge of its own, so the nearest ones stand in.</li>'
-  + '<li><strong>Ocean bulge:</strong> the difference between measured and predicted water level at those gauges, the same record the Kelvin Wave Explorer uses.</li>'
-  + '<li><strong>Waves:</strong> a wave buoy off Imperial Beach and run-up estimates from Scripps Institution of Oceanography researchers who forecast flooding there.</li>'
-  + '<li><strong>Baseline and future sea level:</strong> the long tide gauge record and California state sea level guidance for San Diego.</li>'
-  + '<li><strong>Which days flooded:</strong> flood records, dated photos, and people who were there.</li></ul><p class="muted">A good habit: for any number on screen, ask who measured it, how, and what it leaves out.</p>'));
+$('#btnAssume').addEventListener('click', () => openDlg('<h2>What this game assumes</h2><p class="muted">Every game argues something through its rules. These are ours. Challenge them.</p><ul>'
+  + '<li><strong>History is replayed, not rewritten.</strong> The first four winters use real tides and real flood days. Your community\'s choices are a "what if."</li>'
+  + '<li><strong>Total water level adds up.</strong> Tide plus ocean bulge plus wave run-up, compared with one flood line. The real shoreline has many heights, and sand moves.</li>'
+  + '<li><strong>The future looks like the past, only higher.</strong> Later winters replay earlier ones with more sea level. Waves and storms may change too.</li>'
+  + '<li><strong>Costs and effects are estimates.</strong> How much each action costs, how much it raises the flood line and how fast sand washes away were set by the designers. A coastal planner and Scripps researchers have not reviewed them yet.</li>'
+  + '<li><strong>A beach protects.</strong> When the beach is nearly gone, the game adds about 1 ft to wave run-up, because waves reach the wall with more energy. This is an estimate.</li>'
+  + '<li><strong>Residents decide about moving.</strong> In this game a buyout is an offer, and residents accept only after repeated flooding. Real decisions about leaving a home are harder than any rule.</li>'
+  + '<li><strong>Ocean flooding only.</strong> Tijuana River flooding, water quality and groundwater matter in Imperial Beach and are not in this version.</li>'
+  + '<li><strong>The voices are placeholders.</strong> People who live and work in Imperial Beach will rewrite them.</li></ul>'));
+$('#btnData').addEventListener('click', () => openDlg('<h2>Where the data comes from</h2><ul>'
+  + '<li><strong>Flood days (real):</strong> reported flooding events collected by Scripps Institution of Oceanography researchers for Imperial Beach, 2010 to 2019.</li>'
+  + '<li><strong>Tide and ocean bulge (real):</strong> the NOAA tide gauge at La Jolla, station 9410230. Imperial Beach has no tide gauge of its own; Scripps researchers found La Jolla matches Imperial Beach water levels closely. The bulge is measured water level minus the predicted tide.</li>'
+  + '<li><strong>Flood line (real):</strong> minor flooding begins near 1.9 meters (6.2 ft) of total water level at Cortez Avenue, from Merrifield and others, 2021.</li>'
+  + '<li><strong>Wave run-up (mostly estimated):</strong> only January 18, 2019 uses a published value (2.6 meters). For the other days we know flooding was reported, so run-up was at least the gap between the water level and the flood line. The values shown are placeholders until Scripps shares its records.</li>'
+  + '<li><strong>Future sea level (real scenario):</strong> California\'s 2024 sea level rise guidance, San Diego Bay, Intermediate scenario: 0.4 ft by 2030, 0.8 ft by 2050, 1.4 ft by 2070, 3.2 ft by 2100, compared with 2000.</li></ul><p class="muted">A good habit: for any number on screen, ask who measured it, how, and what it leaves out.</p>'));
 
-/* ---------- exports: draw to a canvas, then save or show ---------- */
-function wrap(ctx, text, maxW) { const out = []; String(text || '').split('\n').forEach((para) => { let line = ''; para.split(/\s+/).forEach((w) => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out; }
-const FONT = (px, bold) => (bold ? '700 ' : '') + px + "px 'Atkinson Hyperlegible', system-ui, sans-serif";
-function drawCard(title, sections) {
-  const W = 1280, pad = 48, c = document.createElement('canvas'), m = c.getContext('2d');
-  m.font = FONT(22); const blocks = sections.map((s) => ({ h: s.h, lines: wrap(m, s.text || '(not written yet)', W - pad * 2) }));
-  const H = pad + 56 + blocks.reduce((a, b) => a + 34 + b.lines.length * 30 + 22, 0) + 50;
-  c.width = W; c.height = H; const x = c.getContext('2d');
-  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.fillStyle = '#0F2A3A'; x.fillRect(0, 0, W, 12);
-  x.fillStyle = '#0F2A3A'; x.font = FONT(32, true); x.textBaseline = 'top'; x.fillText(title, pad, pad);
-  let y = pad + 56;
-  blocks.forEach((b) => { x.fillStyle = '#4A5D6B'; x.font = FONT(18, true); x.fillText(b.h, pad, y); y += 34; x.fillStyle = '#0F2A3A'; x.font = FONT(22); b.lines.forEach((l) => { x.fillText(l, pad, y); y += 30; }); y += 22; });
-  x.fillStyle = '#9A3B00'; x.font = FONT(15); x.fillText('Imperial Beach Flood Detectives. Draft with sample data.', pad, H - 36);
-  return c;
-}
-function drawMap() {
-  const BW = 220, GX = 24, GY = 70, pad = 40, m = document.createElement('canvas').getContext('2d');
-  const kids = (id) => S.map.filter((n) => n.parent === id);
-  const info = {};
-  S.map.forEach((n) => { m.font = FONT(15, n.id === 'root'); const lines = wrap(m, n.text || '(blank)', BW - 20); const ev = n.id === 'root' ? [] : n.ev.map(evLabel).filter(Boolean); m.font = FONT(12); const evLines = n.id === 'root' ? [] : wrap(m, ev.length ? 'Evidence: ' + ev.join('; ') : '? Assumption. Needs evidence.', BW - 20); info[n.id] = { lines: lines, evLines: evLines, has: ev.length > 0, h: 16 + lines.length * 20 + (evLines.length ? 6 + evLines.length * 16 : 0) }; });
-  let leaf = 0; const pos = {}; const rowH = [];
-  const place = (id, depth) => { const ks = kids(id); let cx; if (!ks.length) { cx = leaf * (BW + GX) + BW / 2; leaf++; } else { const xs = ks.map((k) => place(k.id, depth + 1)); cx = (xs[0] + xs[xs.length - 1]) / 2; } pos[id] = { cx: cx, depth: depth }; rowH[depth] = Math.max(rowH[depth] || 0, info[id].h); return cx; };
-  place('root', 0);
-  const rowY = []; let y = pad + 50; rowH.forEach((h, i) => { rowY[i] = y; y += h + GY; });
-  const W = Math.max(900, leaf * (BW + GX) - GX + pad * 2), H = y - GY + pad + 30;
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const ox = (W - (leaf * (BW + GX) - GX)) / 2;
-  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.textBaseline = 'top';
-  x.fillStyle = '#0F2A3A'; x.font = FONT(24, true); x.fillText('Our Why / Why Else map', pad, pad - 10);
-  S.map.forEach((n) => { if (!n.parent) return; const p = pos[n.parent], q = pos[n.id], py = rowY[p.depth] + info[n.parent].h, qy = rowY[q.depth], my = py + (qy - py) / 2; x.strokeStyle = '#0F2A3A'; x.lineWidth = 2; x.beginPath(); x.moveTo(ox + p.cx, py); x.lineTo(ox + p.cx, my - 14); x.lineTo(ox + q.cx, my - 14); x.lineTo(ox + q.cx, qy); x.stroke();
-    const first = kids(n.parent)[0].id === n.id, lab = first ? 'Why?' : 'Why else?'; x.font = FONT(12, true); const lw = x.measureText(lab).width + 16; x.fillStyle = first ? '#17578F' : '#9A3B00'; x.fillRect(ox + q.cx - lw / 2, my - 4, lw, 20); x.fillStyle = '#FFFFFF'; x.fillText(lab, ox + q.cx - lw / 2 + 8, my); });
-  S.map.forEach((n) => { const q = pos[n.id], i = info[n.id], bx = ox + q.cx - BW / 2, by = rowY[q.depth]; const root = n.id === 'root';
-    x.fillStyle = root ? '#0F2A3A' : '#FFFFFF'; x.fillRect(bx, by, BW, i.h); x.lineWidth = 2; x.strokeStyle = root || i.has ? '#0F2A3A' : '#9A3B00'; x.setLineDash(root || i.has ? [] : [6, 4]); x.strokeRect(bx, by, BW, i.h); x.setLineDash([]);
-    x.fillStyle = root ? '#FFFFFF' : '#0F2A3A'; x.font = FONT(15, root); let ty = by + 8; i.lines.forEach((l) => { x.fillText(l, bx + 10, ty); ty += 20; });
-    if (i.evLines.length) { ty += 6; x.font = FONT(12); x.fillStyle = i.has ? '#4A5D6B' : '#9A3B00'; i.evLines.forEach((l) => { x.fillText(l, bx + 10, ty); ty += 16; }); } });
-  x.fillStyle = '#9A3B00'; x.font = FONT(13); x.fillText('Imperial Beach Flood Detectives. Draft with sample data.', pad, H - 28);
-  return c;
-}
-function pivotSections() {
-  const P = S.pivot, n = S.map.find((x) => x.id === P.node), t = TRIG.find((x) => x.id === P.chosen);
-  return [{ h: 'THE CAUSE WE COULD NOT SOLVE AS STATED', text: n ? n.text : '' }]
-    .concat(TRIG.filter((x) => P.re[x.id].trim()).map((x) => ({ h: x.name.toUpperCase() + ' TRIGGER: ' + x.q, text: P.re[x.id] })))
-    .concat([{ h: 'THE TRIGGER WE CARRIED FORWARD, AND WHY', text: (t ? t.name + ' trigger. ' : '') + P.why },
-      { h: 'DOES IT FIT OUR LIMITS?', text: 'Helps Imperial Beach: ' + (P.helps ? 'yes' : 'not yet') + '. Under a year: ' + (P.year ? 'yes' : 'not yet') + '. Affordable for the city: ' + (P.afford ? 'yes' : 'not yet') + '.' + (P.cost ? ' Cost guess: ' + ['low', 'medium', 'high'][+P.cost - 1] + '.' : '') },
-      { h: 'WHO CARRIES THE COST OF THIS REFRAME?', text: P.burden }, { h: 'WHAT IT LEAVES UNSOLVED', text: P.unsolved }]);
-}
-function statementSections() {
-  const f = S.frame;
-  return [{ h: 'OUR REFINED PROBLEM', text: 'Develop a method for ' + (f.obj || '[objective]') + ' that ' + (f.crit || '[success criteria]') + ' while ' + (f.cons || '[constraints]') + '.' },
-    { h: 'IN OUR OWN WORDS, AND WHY IT IS WORTH SOLVING FOR IMPERIAL BEACH', text: f.plain },
-    { h: 'EVIDENCE WE PINNED', text: S.pins.map((p) => p.title + ': ' + p.text).join('\n') }];
-}
-let downloadsP = null;
-function exportImage(kind) {
-  const c = kind === 'map' ? drawMap() : kind === 'pivot' ? drawCard('Our Problem Pivot', pivotSections()) : drawCard('What is the real problem?', statementSections());
-  const name = 'Imperial Beach ' + (kind === 'map' ? 'problem map' : kind === 'pivot' ? 'pivot record' : 'problem statement') + '.png';
-  const url = c.toDataURL('image/png');
-  const show = (note) => openDlg('<h2>' + esc(name) + '</h2><p class="muted">' + esc(note) + '</p><div style="overflow:auto;max-height:60vh;border:1px solid var(--line)"><img alt="' + esc(name) + '" src="' + url + '" style="max-width:100%;display:block"></div>');
-  c.toBlob((blob) => {
-    if (!downloadsP) downloadsP = (window.claude && window.claude.use) ? Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 2500))]).catch(() => null) : Promise.resolve(null);
-    downloadsP.then((dl) => {
-      if (dl) return dl.save({ filename: name, data: blob }).then(() => toast('Saved ' + name), () => show('The download was not saved. You can save this image with a right-click, or take a screenshot.'));
-      try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* fall through to the preview */ }
-      show('If the download did not start, save this image with a right-click, or take a screenshot.');
-    });
-  }, 'image/png');
-}
 function copyText() {
-  const lines = ['IMPERIAL BEACH FLOOD DETECTIVES (draft with sample data)', '', 'Problem: ' + DATA.problem, '', 'OUR QUESTIONS'].concat(Object.keys(S.q).filter((k) => S.q[k].trim()).map((k) => '- ' + S.q[k]), ['', 'PINNED EVIDENCE'], S.pins.map((p) => '- ' + p.title + ': ' + p.text), ['', 'IS / IS NOT'], Object.keys(S.kt).filter((k) => S.kt[k]).map((k) => '- ' + k.replace('_', ' / ') + ': ' + S.kt[k]), ['', 'MAP']);
-  const walk = (id, depth) => S.map.filter((n) => n.parent === id).forEach((n, i) => { const ev = n.ev.map(evLabel).filter(Boolean); lines.push('  '.repeat(depth) + (i === 0 ? 'Why? ' : 'Why else? ') + (n.text || '(blank)') + (ev.length ? ' [evidence: ' + ev.join('; ') + ']' : ' [assumption]')); walk(n.id, depth + 1); });
-  walk('root', 0);
-  lines.push('', 'PROBLEM PIVOT'); pivotSections().forEach((s) => lines.push(s.h, s.text || '(not written yet)', ''));
-  statementSections().slice(0, 2).forEach((s) => lines.push(s.h, s.text || '(not written yet)', ''));
-  const text = lines.join('\n');
-  const fallback = () => openDlg('<h2>Copy your writing</h2><p class="muted">Select all of this text and copy it.</p><textarea readonly style="min-height:300px" aria-label="All our writing">' + esc(text) + '</textarea>');
+  const L = ['IMPERIAL BEACH TIDE LINES: our community record', ''];
+  S.history.forEach((h) => { L.push(h.label + ': ' + (h.picks.length ? h.picks.map((id) => DATA.actions.find((x) => x.id === id).name).join('; ') : 'saved funds') + '. Flood line ' + ft(h.line) + ' ft. Street flooded on ' + h.floodDays + ' of ' + h.events.length + ' days; homes wet on ' + h.homeDays + '. Beach ' + h.beachAfter + ' of 100. Funds ' + h.fundsAfter + '.'); DATA.roles.forEach((r) => { const t = S.notes[h.turn + '_' + r.id]; if (t && t.trim()) L.push('  ' + r.name + ' noticed: ' + t); }); });
+  L.push('', 'REFLECTION'); Object.keys(S.reflect).forEach((k) => { if (S.reflect[k]) L.push('- ' + S.reflect[k]); });
+  const text = L.join('\n'), fallback = () => openDlg('<h2>Copy your record</h2><p class="muted">Select all of this text and copy it.</p><textarea readonly style="min-height:300px" aria-label="Our record">' + esc(text) + '</textarea>');
   try { navigator.clipboard.writeText(text).then(() => toast('Copied. Paste it into your slides or a document.'), fallback); } catch (e) { fallback(); }
 }
-
 render();
 </script>
 </body>
